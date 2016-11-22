@@ -48,8 +48,6 @@ IPPS will be launched as daemon that pulls packets from SKB using pfring based o
 - Packet L2-L3 processing and filtering
 - Logging
 
-##Architecture <a name="Architecture"></a>
-
 ##Component descriptions: <a name="Component descriptions"></a>
 
 ###1.	Background configuration/registration thread 
