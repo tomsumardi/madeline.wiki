@@ -44,34 +44,7 @@ Components
 -	Simulation (SIM)
 Architecture
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/home/madeline_fig1.png)
 
 Figure 1
 
