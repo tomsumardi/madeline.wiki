@@ -8,8 +8,7 @@
 3. [Abbreviations](#Abbreviations)
 4. [Summary](#Summary)
 5. [Components](#Components)
-6. [Architecture](#Architecture)
-7. [Component descriptions](#Component descriptions)
+6. [Component descriptions](#Component descriptions)
 
 ##Introduction <a name="introduction"></a>
 This documentation intended to serve the purpose of giving detail level architecture description. 
@@ -41,7 +40,6 @@ PHS will be launched as daemon that can be null operation if nothing to be done 
 - ZeroMQ Communication
 - Logging
 
-##Architecture <a name="Architecture"></a>
 ##Component descriptions: <a name="Component descriptions"></a>
 
 ###1. Background configuration/registration thread 
