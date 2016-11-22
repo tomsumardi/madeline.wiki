@@ -1,3 +1,25 @@
+Transparent Caching Ecosystem
+
+Version
+0.1
+Author 
+Tom Sumardi
+TODO
+References, abbreviations, simulation
+
+Table of Contents:
+Introduction	1
+Convention/Requirements	1
+Abbreviations	2
+Summary	2
+Components	2
+Architecture	2
+Component descriptions:	3
+Communication channels:	4
+Future work	5
+References	5
+
+
 Introduction
 This documentation intended to be very brief and serve the purpose of giving high level architecture description only. Please refer to each component design document for extensive detail level description such as communication messages format, ladder diagram and state machine.
 This documentation is work in progress living documentation. 
