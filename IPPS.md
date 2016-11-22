@@ -78,12 +78,13 @@ MS -> IPPS registration:
 -	status (state-machine): registering, registered, error
 
 MS -> IPPS configuration:
-####	pfring
+####1.	pfring
 -	Monitoring network interface(s)
 -	Libpcap ruleset
 -	Packet hash flow
 -	??
-####	L2-L3 rulesets
+
+####2. L2-L3 rulesets
 
 PHS -> MS configuration:
 -	status (state-machine): loading, loaded, error
@@ -111,3 +112,32 @@ above explanation can be summarized with figure 3 diagram of state machine.
 TBD
 ##Communication handshakes: <a name="Communication handshakes"></a>
 Ladder Diagram: TODO
+- Daemon to Management Server (MS)
+
+        -> POST http://localhost:9494/api/v1/1/endpoint/register 
+        '{"arguments": 
+           {
+            "component": "ipps", "guid":"392846198346912"
+           } 
+        }'
+        <-- OK {"sts":"success", "message":"success"}, {"sts": "error", "message":"resource unavailable"}
+    
+        -> POST http://localhost:9494/api/v1/1/endpoint/configure
+        '{"arguments": 
+           {
+            "component": "ipps", "guid":"392846198346912", "config":"{    }"
+           },
+           "config":"{    }"
+        }'
+        <-- OK {"sts":"success", "message":"success"}, {"sts": "error", "message":"resource unavailable"}
+    
+- Management Server (MS) to Daemon
+    
+        -> POST http://localhost:9494/api/v1/1/endpoint/alive
+        '{"arguments": 
+           {
+            "component": "ms", "guid":"56e56546646454"
+           } 
+        }'
+        <-- OK {"sts":"success"}, {"sts": "error", "message":"resource unaivaiable"}
+
