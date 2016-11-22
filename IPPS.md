@@ -32,15 +32,14 @@ TBD
 
 ##Summary <a name="Summary"></a>
 
+![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/ipps/ipps_fig1.png)
 
                     Figure 1 (packet flow)
+
 IPPS will be launched as daemon that pulls packets from SKB using pfring based on interface name within kernel space. First filtering being done on the packet layer by specifying libpcap filter syntax at the kernel level. After the packets are pulled, the packets go through series of filters on the user space. A load balancer is also added to load balance the packets per flow based on 4 tuples (src/dst MAC address, src/dst IP address). For example, any interesting packets will be passed from one pipeline to the next from IPPS to PPP. Any uninteresting packets are ignored. Future work might allow user level to tell kernel to ignore the flow.
 
 ##Components <a name="Components"></a>
-
-
-
-
+![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/ipps/ipps_fig2.png)
            Figure 2 (component stack)
 
 -	Background configuration/registration thread
@@ -102,14 +101,10 @@ The filters will decide whether packets will be:
 -	dropped, 
 -	moved to Packet Payload Processing (PPP) component
 
+![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/ipps/ipps_fig3.png)
 
+          Figure 3 (state machine)
 
-
-
-
-
-
-Figure 3 (state machine)
 above explanation can be summarized with figure 3 diagram of state machine.
 ###5.	Logging
 TBD
