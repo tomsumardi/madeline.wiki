@@ -8,41 +8,36 @@ TODO
 References, abbreviations, simulation
 
 # Table of Contents
-1. [Introduction](###Introduction)
-2. [Convention/Requirements](###Convention/Requirements)
-3. [Summary](###Summary)
+1. [Introduction](#Introduction)
+2. [Convention/Requirements](#Convention/Requirements)
+3. [Abbreviations](#Abbreviations)
+4. [Summary](#Summary)
+5. [Components](#Components)
+6. [Architecture](#Architecture)
+7. [Component descriptions](#Component descriptions)
+8. [Communication channels](#Communication channels)
+9. [Future work](#Future work)
+10. [References](#References)
 
-Table of Contents:
-Introduction	1
-Convention/Requirements	1
-Abbreviations	2
-Summary	2
-Components	2
-Architecture	2
-Component descriptions:	3
-Communication channels:	4
-Future work	5
-References	5
-
-#Introduction
+###Introduction <a name="introduction"></a>
 This documentation intended to be very brief and serve the purpose of giving high level architecture description only. Please refer to each component design document for extensive detail level description such as communication messages format, ladder diagram and state machine.
 This documentation is work in progress living documentation. 
-Conventions/Requirements
 
+###Conventions/Requirements <a name="Convention/Requirements"></a>
 -	Every component should be decoupled from each other. There is no order for starting/stopping the services. Everything should work without specific order.
 -	Rotating log files will be stored in /var/log/madeline/<component-name>.log
 -	Each service should use systemd and backward compatible to sysVinit
 -	This product should work with other http caching server. Default http caching server will be nginx. 
 -	This product should work with other http caching server. Default supported OS will be CentOS 7.x.
 
-###Abbreviations
+###Abbreviations <a name="Abbreviations"></a>
 TBD
 
-###Summary
+###Summary <a name="Summary"></a>
 
 Madeline is out-of/in-band inline (realtime) transparent caching ecosystem, which performs intelligent OTT online video (MPEG-DASH/apple HLS/etc) caching based on regular expression or ip address/port tuple logic rulesets. It must be fast in order to perform intelligent routing/load-balancing and filtering of packets per flow pulled from linux socket kernel buffer (SKB) bypassing linux network stack. The packets are decoded and dissected from layer 2 to 4 while the payload is untouched and pushed from one service to another in pipelined manner. Filtering will be done on packet-processing and http processing and in the end interesting packets will be redirected to the caching web server such nginx/httpd/etc.
 
-###Components
+###Components <a name="Components"></a>
 -	Interface Packet Processing Service (IPPS)
 -	Packet Payload Processing (PPP)
 -	Packet Handling Service (PHS)
@@ -50,13 +45,13 @@ Madeline is out-of/in-band inline (realtime) transparent caching ecosystem, whic
 -	Caching Server (CS)
 -	Simulation (SIM)
 
-###Architecture
+###Architecture <a name="Architecture"></a>
 
 ![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/home/madeline_fig1.png)
 
 Figure 1
 
-###Component descriptions:
+###Component descriptions: <a name="Component descriptions"></a>
 
 ####1. Interface Packet Processing Service (IPPS):
 IPPS operation will involve partial kernel and user space. IPPS pulls packets from SKB using pfring based on interface name within kernel space. First filtering being done on the packet layer by specifying libpcap filter syntax at the kernel level. After the packets are pulled, the packets go through series of filters on the user layer. A load balancer is also added to load balance the packets per flow based on 4 tuples (src/dst MAC address, src/dst IP address). For example, any interesting packets will be passed from one pipeline to the next from IPPS to PPP then to PHS. Any uninteresting packets packets are ignored. Future work might allow user level to tell kernel to ignore the flow. 
@@ -90,7 +85,7 @@ MS manages configuration, registration and other management related operation. I
 ####6.	Simulation
 TBD
 
-###Communication channels:
+###Communication channels: <a name="Communication channels"></a>
 ####1. Low-performance communication through AMQP (rabbitMQ)
 - Configuration
 - Registration/discovery
@@ -109,12 +104,12 @@ From figure1, IPPS, PHS and CS first registers with MS server, after the first i
 -	CS communicates with MS server through AMQP rabbitMQ. The communication channels are bi-directional.
 -	IPPS communicates with PHS through ZeroMQ. The communication is one direction.
 
-#Future work
+###Future work <a name="Future work"></a>
 a.	In-band solution
 b.	Web-caching server adapters (nginx, httpd, apache traffic server, etc)
 c.	https (TLS) packets capturing with datastore/openstack on the backend
 d.	network analytics 
 e.	?
 
-#References
+###References <a name="References"></a>
 
