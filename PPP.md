@@ -33,6 +33,8 @@ Example of PPP acting as packet injection plugin operation:
 
 ##Components <a name="Components"></a>
 
+![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/ppp/ppp_figure1.png)
+
          Figure 1 (component stack)
 - Background configuration/registration thread
 - L4 Packet Processing Plugin
