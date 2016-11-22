@@ -12,9 +12,8 @@
 3. [Abbreviations](#Abbreviations)
 4. [Summary](#Summary)
 5. [Components](#Components)
-6. [Architecture](#Architecture)
-7. [Component descriptions](#Component descriptions)
-8. [Communication handshakes](#Communication handshakes)
+6. [Component descriptions](#Component descriptions)
+7. [Communication handshakes](#Communication handshakes)
 
 ##Introduction <a name="introduction"></a>
 This documentation intended to serve the purpose of giving detail level architecture description. 
