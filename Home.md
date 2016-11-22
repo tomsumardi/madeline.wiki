@@ -23,7 +23,7 @@ Introduction
 This documentation intended to be very brief and serve the purpose of giving high level architecture description only. Please refer to each component design document for extensive detail level description such as communication messages format, ladder diagram and state machine.
 This documentation is work in progress living documentation. 
 Conventions/Requirements
--	Microservice architecture.
+
 -	Every component should be decoupled from each other. There is no order for starting/stopping the services. Everything should work without specific order.
 -	Rotating log files will be stored in /var/log/madeline/<component-name>.log
 -	Each service should use systemd and backward compatible to sysVinit
