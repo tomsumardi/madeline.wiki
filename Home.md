@@ -52,10 +52,10 @@ Madeline is out-of/in-band inline (realtime) transparent caching ecosystem, whic
 
 ##Component descriptions: <a name="Component descriptions"></a>
 
-####1. Interface Packet Processing Service (IPPS):
+###1. Interface Packet Processing Service (IPPS):
 IPPS operation will involve partial kernel and user space. IPPS pulls packets from SKB using pfring based on interface name within kernel space. First filtering being done on the packet layer by specifying libpcap filter syntax at the kernel level. After the packets are pulled, the packets go through series of filters on the user layer. A load balancer is also added to load balance the packets per flow based on 4 tuples (src/dst MAC address, src/dst IP address). For example, any interesting packets will be passed from one pipeline to the next from IPPS to PPP then to PHS. Any uninteresting packets packets are ignored. Future work might allow user level to tell kernel to ignore the flow. 
 
-####2.	Packet Payload Processing (PPP):
+###2.	Packet Payload Processing (PPP):
 PPP operation only involves user space and acts as plugin to the IPPS with “HTTP processing” as the default plugin. 
 PPP can be null operation if no payload parsing to be done on the packet and by default set to process HTTP packet. It parses, dissects and applies regex on the packet payload (L4 payload) at user space level. It performs regex matching based on configuration given and determines if the packet needs to be passed to the PHS or not. 
 Example of PPP acting as packet injection plugin operation:
@@ -63,7 +63,7 @@ Example of PPP acting as packet injection plugin operation:
 - above L4 packet filtering and routing
 - session correlation
 
-####3.	Packet Handling Service (PHS):
+###3.	Packet Handling Service (PHS):
 PHS operation only involves user space and acts as plugin to the IPPS with “packet injection” as the default plugin. 
 PHS can be null operation if nothing to be done on the packet in the case “passive” monitoring mode. In case of “active” monitoring mode, it will inject and route packets as specified. The mode of operations is fictitious to illustrate that the PHS can serve as packet router with storage backend consuming the packets instead of transparent caching solution. PHS by default set to inject packet. In this case, if interested packets are received from the PPP, packet injection will inform the video server to route the traffic to caching server while at the same time stop the current traffic flow. 
 Example of PHS acting as packet injection plugin operation:
@@ -71,17 +71,17 @@ Example of PHS acting as packet injection plugin operation:
 -	Redirection packet generation
 -	raw packet vector injection
 
-####4.	Caching Server (CS):
+###4.	Caching Server (CS):
 CS will download content first time the server sees video traffic by asking the origin server for the content. After the first time, the caching server will just replay the traffic from the caching server. 
 
-####5.	Management server (MS)
+###5.	Management server (MS)
 MS manages configuration, registration and other management related operation. It serves as REST API central endpoint entry point performing the following operations:
 + Configuration management.
 + Endpoint registration and discovery.
 + Health-wellness.
 + Resource statistics
 
-####6.	Simulation
+###6.	Simulation
 TBD
 
 ##Communication channels: <a name="Communication channels"></a>
