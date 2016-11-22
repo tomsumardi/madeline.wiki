@@ -6,7 +6,7 @@
 - REST API,
 - Communication handshakes
 
-# Table of Contents
+## Table of Contents
 1. [Introduction](#Introduction)
 2. [Conventions/Requirements](#Conventions/Requirements)
 3. [Abbreviations](#Abbreviations)
