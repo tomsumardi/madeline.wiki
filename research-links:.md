@@ -1,0 +1,7 @@
+years of doing packet processing, lost most of the links/research paper. Here are the new ones:
+Technology research:
+```
+pfring: http://www.ntop.org/products/packet-capture/pf_ring/
+dpdpk: http://dpdk.org/doc/guides/prog_guide/qos_framework.html
+pfring vs dpdk: http://www.ntop.org/pf_ring/pf_ring-dnalibzero-vs-intel-dpdk/
+```
