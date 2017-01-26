@@ -45,7 +45,7 @@ IPPS will be launched as daemon that pulls packets from SKB using pfring based o
 - Background configuration/registration thread
 - Pfring configuration
 - Thread management and load balancing
-- Packet L2-L3 processing and filtering
+- Packet L2-L3 processing and filtering (optional)
 - Logging
 
 ##Component descriptions: <a name="Component descriptions"></a>
@@ -93,7 +93,8 @@ The threads responsible for pulling packets from all the interfaces as fast as i
 
 Figure 1 example, n-thread instances are pulling packet from interface name “eth0”, which may have n-threads processing the packets with each thread assign its own stream flow. In case of network bonding, the interface will be broken down into each own separate interfaces.
 
-###4. Packet L2-L3 processing and filtering
+###4. Packet L2-L3 processing and filtering (optional)
+This component will be optional since the operation can be done efficiently through pfring with minimal sacrifice to usability performing the operation at kernel level.
 Packet L2-L3 processing and filtering functionality (context) will exist within each load balancer (worker) thread. The idea is to pipeline incoming packets into a series of packet processing component and filters. As illustrated on figure 1, the packets are dissected and inspected from layer 2 up to layer 3.
 The filters will decide whether packets will be:
 -	dropped, 
