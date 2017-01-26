@@ -4,80 +4,6 @@ schema:
 ```
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
-  "title": "System Config",
-  "description": "system configuration",
-  "type": "object",
-  "properties": {
-    "version": {
-      "description": "The unique version of system configuration",
-      "type": "string"
-    },
-    "ipps": {
-      "type": "object",
-      "properties": {
-          "pktproc_threads": {
-            "description": "Interface Name",
-            "type": "integer"
-          },
-          "log": {
-            "type": "object",
-            "properties": {
-              "dir_location": {
-                "description": "directory location",
-                "type": "string"
-              },
-              "size_mb": {
-                "description": "size in mb",
-                "type": "integer"
-              },
-              "num": {
-                "description": "number of log rotate",
-                "type": "integer"
-              },
-              "level": {
-                "description": "trace,debug,info,warn,error,crit,off",
-                "type": "string"
-              }
-            },
-            "required": [
-              "location",
-              "size_mb",
-              "num",
-              "level"
-            ]
-          }
-      },
-      "required": [
-        "pktproc_threads"
-      ]
-    }
-  },
-  "required": [
-    "version",
-    "ipps"
-  ]
-}
-```
-example:
-```
-{
-    "version": "1.0.0",
-    "ipps": {
-        "pktproc_threads": 3,
-        "log": {
-            "dir_location": "/tmp/ipps",
-            "size_mb": 10,
-            "num": 5,
-            "level": "debug"
-        }
-    }
-}
-```
-### 2. IPPS:
-schema:
-```
-{
-  "$schema": "http://json-schema.org/draft-04/schema#",
   "title": "Component",
   "description": "Packet Processing Service",
   "type": "object",
@@ -86,7 +12,67 @@ schema:
       "description": "The unique version of component",
       "type": "string"
     },
-    "interfaces": {
+    "log": {
+        "type": "object",
+        "properties": {
+          "dir_location": {
+            "description": "directory location",
+            "type": "string"
+          },
+          "size_mb": {
+            "description": "size in mb",
+            "type": "integer"
+          },
+          "num": {
+            "description": "number of log rotate",
+            "type": "integer"
+          },
+          "level": {
+            "description": "trace,debug,info,warn,error,crit,off",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dir_location",
+          "size_mb",
+          "num",
+          "level"
+        ]
+    },
+    "pfring": {
+        "type": "object",
+        "properties": {
+          "threads": {
+            "description": "Number of polling threads: 5",
+            "type": "integer"
+          },
+          "core_bind_id": {
+            "description": "Bind this app to a core",
+            "type": "integer"
+          },
+          "watermark": {
+            "description": "ring buffer Watermark: 100",
+            "type": "integer"
+          },
+          "poll_wait_msec": {
+            "description": "polling wait in msec: 50",
+            "type": "integer"
+          },
+          "ring_cluster_id": {
+            "description": "Cluster ID (kernel clustering):5555",
+            "type": "integer"
+          },
+          "hw_timestamp": {
+            "description": "Enable hw timestamping: no",
+            "type": "string"
+          },
+          "strip_timestamp": {
+            "description": "strip hw timestamps (if present): no",
+            "type": "string"
+          }
+        }
+    },
+    "interfaces_in": {
       "type": "array",
       "properties": {
         "name": {
@@ -119,19 +105,49 @@ schema:
         "mode",
         "pcap_filters"
       ]
+    },
+    "interfaces_out": {
+      "type": "array",
+      "properties": {
+        "name": {
+          "description": "Interface Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ]
     }
   },
   "required": [
     "version",
-    "interfaces"
+    "log",
+    "interfaces_in",
+    "interfaces_out"
   ]
 }
+
 ```
 example:
 ```
 {
-  "version": "1.0.0",
-  "interfaces": [
+  "version": "1.0.1",
+  "log": {
+    "dir_location": "/tmp/ipps",
+    "size_mb": 10,
+    "num": 5,
+    "level": "debug"
+    },
+  "pfring": {
+    "threads": 3,
+    "core_bind_id":1,
+    "watermark": 10,
+    "poll_wait_msec":100,
+    "ring_cluster_id":55,
+    "hw_timestamp":"no",
+    "strip_timestamp":"yes"
+   },
+  "interfaces_in": [
     {
       "name": "eth0",
       "direction": "rx",
@@ -155,6 +171,11 @@ example:
         "192.168.57.2",
         "192.168.57.3"
       ]
+    }
+  ],
+  "interfaces_out": [
+    {
+      "name": "eth2"
     }
   ]
 }
