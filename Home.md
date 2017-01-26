@@ -1,4 +1,4 @@
-#Transparent Caching Ecosystem
+#Packet routing/recorder (Transparent Caching)
 
 #####Version 0.1, Author Tom Sumardi
 #####TODO
@@ -34,7 +34,7 @@ TBD
 
 ##Summary <a name="Summary"></a>
 
-Madeline is out-of/in-band inline (realtime) transparent caching ecosystem, which performs intelligent OTT online video (MPEG-DASH/apple HLS/etc) caching based on regular expression or ip address/port tuple logic rulesets. It must be fast in order to perform intelligent routing/load-balancing and filtering of packets per flow pulled from linux socket kernel buffer (SKB) bypassing linux network stack. The packets are decoded and dissected from layer 2 to 4 while the payload is untouched and pushed from one service to another in pipelined manner. Filtering will be done on packet-processing and http processing and in the end interesting packets will be redirected to the caching web server such nginx/httpd/etc.
+Madeline is out-of/in-band inline (realtime) packet router/recorder that can be used to perform OTT Video (MPEG-DASH/apple HLS/etc) caching based on regular expression or ip address/port tuple logic rulesets. It must be fast in order to perform intelligent routing/load-balancing and filtering of packets per flow pulled from linux socket kernel buffer (SKB) bypassing linux network stack. The packets are decoded and dissected from layer 2 to 4 while the payload is untouched and pushed from one service to another in pipelined manner. Filtering will be done on packet-processing and http processing and in the end interesting packets will be redirected to the caching web server such nginx/httpd/etc.
 
 ##Components <a name="Components"></a>
 -	Interface Packet Processing Service (IPPS)
