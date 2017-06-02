@@ -4,4 +4,6 @@ Technology research:
 pfring: http://www.ntop.org/products/packet-capture/pf_ring/
 dpdpk: http://dpdk.org/doc/guides/prog_guide/qos_framework.html
 pfring vs dpdk: http://www.ntop.org/pf_ring/pf_ring-dnalibzero-vs-intel-dpdk/
+load balancing pfring:http://www.ntop.org/pf_ring/how-to-balance-mobile-traffic-across-applications-using-pf_ring/
+
 ```
