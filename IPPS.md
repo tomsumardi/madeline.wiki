@@ -22,7 +22,7 @@ This documentation intended to serve the purpose of giving detail level architec
 - Performance bound
 - IPPS operation will involve partial kernel and user space
 - Bidirectional communication interface from MS to IPPS will be through AMQP
-- Unidirectional communication interface from IPPS to PPP will be through ZeroMQ
+- Unidirectional communication interface from IPPS to PPP will be through network interface 
 - PPP is a service that plugs into IPPS component
 - Packet outgoing interface will go through different interface than packet incoming interface
 
