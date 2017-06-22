@@ -108,8 +108,13 @@ one example below shows packets are pipelined to PPP and then PHS.
 
 above explanation can be summarized with figure 3 diagram example.
 ### 5. Logging
-TBD
-##Communication handshakes: <a name="Communicationhandshakes"></a>
+C++ open source spdlog library
+
+`example format:  [date] [location] [debug level]`
+
+`[2017-02-10 01:15:06.916] [/tmp/ipps/ppthd_0] [info]`
+
+## Communication handshakes: <a name="Communicationhandshakes"></a>
 Ladder Diagram: TODO
 - Daemon to Management Server (MS)
 
