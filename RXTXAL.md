@@ -1,1 +1,47 @@
-test
+# RX TX Abstraction Layer (RXTXAL)
+
+##### Version 0.1, Author Tom Sumardi
+##### TODO
+- References,
+
+## Table of Contents
+1. [Introduction](#Introduction)
+2. [Conventions/Requirements](#Conventions/Requirements)
+3. [Abbreviations](#Abbreviations)
+4. [Summary](#Summary)
+5. [Components](#Components)
+6. [Use Case](#UseCase)
+
+## Introduction <a name="introduction"></a>
+This documentation intended to serve the purpose of giving detail level architecture description. 
+
+## Conventions/Requirements <a name="Convention/Requirements"></a>
+- Performance bound
+- Abstraction layer to Deep Packet Inspection (DPI) libraries such as DPDK and PF_RING
+- Abstraction layer to Inter Process Communication (IPC) libraries such ZeroMQ
+- fundamental communication methods between application layer processes
+- use case: IPPS communication with PPP
+
+## Abbreviations <a name="Abbreviations"></a>
+TBD
+
+## Summary <a name="Summary"></a>
+
+![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/ipps/ipps_fig2.png)
+
+                                  Figure 1 (component stack)
+
+based on RXTXAL stack, packets leave/arrive from/to physical device, which is noted by logical port name. The packets might traverse through kernel (copied from one buffer to another) or DMAd (Direct Memory Accessed) and mmap (memory mapped) straight to the user space in this case it does not matter as the operation is being hidden and abstracted by Hardware abstraction layer (HAL) such as PF_RING or Intel DPDK library. The key to DPI abstraction API that it provides another thin layer of abstraction where it does not really matter what DPI or IPC library being used. As far as the user's concerned, just another communication channel with load balancing capability. 
+
+## Components <a name="Components"></a>
+
+### 1.DPI abstraction layer API
+### 2.IPC abstraction layer API
+
+## Use Case <a name="UseCase"></a>
+
+![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/ipps/ipps_fig1.png)
+
+                                  Figure 2 (packet flow)
+
+IPPS will be launched as daemon that pulls packets from SKB using pfring based on interface name within kernel space. First filtering being done on the packet layer by specifying libpcap filter syntax at the kernel level. After the packets are pulled, the packets go through series of filters. A load balancer is also added to load balance the packets per flow based on 4 tuples (src/dst MAC address, src/dst IP address). For example, any interesting packets will be passed from one pipeline to the next from IPPS to PPP. Any uninteresting packets are ignored.
