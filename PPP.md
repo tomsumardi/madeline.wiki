@@ -1,7 +1,5 @@
 # Packet Payload Processing (PPP)
 
-## Under Construction
-
 ##### Version 0.1, Author Tom Sumardi
 
 ## Table of Contents
@@ -96,4 +94,8 @@ Performs configurations for output channels and load balancing for all the outpu
 Packets received can be forwarded to another PPP, PHS or new component.
 
 ### 5.	Logging
-TBD
+C++ open source spdlog library
+
+`example format:  [date] [location] [debug level]`
+
+`[2017-02-10 01:15:06.916] [/tmp/ipps/ppthd_0] [info]`
