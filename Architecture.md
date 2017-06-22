@@ -89,7 +89,7 @@ MS manages configuration, registration and other management related operation. I
 TBD
 
 ## Communication channels: <a name="Communicationchannels"></a>
-####1. Low-performance communication through AMQP (rabbitMQ or kafka)
+#### 1. Low-performance communication through AMQP (rabbitMQ or kafka)
 - Configuration
 - Registration/discovery
 - Health-wellness
