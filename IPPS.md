@@ -31,10 +31,9 @@ TBD
 
 IPPS will be launched as a standalone process that pulls packets using RXTXAL DPI API. Packet filtering on the ingress is being done on the L2-L3 layer by specifying libpcap filtering syntax using RXTXAL DPI library per flow based on 4 tuples (src/dst MAC address, src/dst IP address). Load balancing and clustering will be supported on both the ingress and egress line of the logical interface through RXTXAL DPI library. Input and output line can support multiple logical interfaces. Any interesting packets will be passed from one pipeline to the next from IPPS to PPP or PHS if packet payload parsing is needed (L4 and above). Since load balancing and clustering is being done through RXTXAL DPI library using some type of unique id, multiple IPPS processes are recommended for performance gain.
 The packet flow will be in the following order:
-1. Configuration of RXTXAL DPI library for both input and output lines
-2. Packet comes in and passed to RXTXAL on the input line where RXTXAL performs filtering and load balancing on particular logical interface
-3. Packet being processed and additional operations such as IP address blacklisting can be done at the user level
-4. Packet comes out and passed to RXTXAL on the output line where RXTXAL performs load balancing if need be on particular logical interface
+1. Packet comes in and passed to RXTXAL on the input line where RXTXAL performs filtering and load balancing on logical interface(s)
+2. Packet being processed and additional operations such as IP address blacklisting can be done at the user level
+3. Packet comes out and passed to RXTXAL on the output line where RXTXAL performs load balancing if need be on logical interface(s)
 
 Note: current implementation support n-threads for no.2 to support RXTXAL IPC on the egress but threading might be removed in the future. 
 
