@@ -55,8 +55,8 @@ Background thread that is responsible for configuring and registering IPPS daemo
 Responsibilities:
 - The only thread that is up and running when the daemon first started 
 - RXTXAL input and output channels configuration
-- Spawning multiple worker threads based on configuration given
 - Configures L2/L3 Filters
+- Configures any user space filters
 - Idle once configuration and registration have been successfully applied
 
 #### state machine:
