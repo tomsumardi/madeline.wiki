@@ -63,9 +63,9 @@ IPPS main purpose is to process L2-L4 packets with filtering being done through 
 
 ### 3.	Packet Payload Processing (PPP):
 PPP filters the packet by parsing, dissecting and applying regex operations on the packet payload (L4 payload) at user space level. It performs regex matching based on configuration given and determines if the packet needs to be passed to the next pipeline. It is extendable through plugins being used for parsing and filtering operations such as http, SIP, etc.
-Example of PPP acting as packet injection plugin operation:
+Example of PPP acting as packet filtering plugin operation:
 - above L4 decoding
-- above L4 packet filtering and routing
+- above L4 packet filtering
 - session correlation
 
 ### 4.	Packet Handling Service (PHS):
