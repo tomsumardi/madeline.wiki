@@ -10,6 +10,7 @@
 3. [Abbreviations](#Abbreviations)
 4. [Summary](#Summary)
 5. [Components](#Components)
+6. [Component descriptions](#Componentdescriptions)
 6. [Use Case](#UseCase)
 
 ## Introduction <a name="introduction"></a>
@@ -26,6 +27,26 @@ This documentation intended to serve the purpose of giving detail level architec
 TBD
 
 ## Summary <a name="Summary"></a>
+The purpose for creating RXTXAL library is to abstract underneath DPI or IPC libraries and since the information being passed is RAW packet therefore having abstraction library will give application layer the flexibility in terms of data passing methods, which enables each application to be entirely standalone. Most DPI library comes with filtering and load balancing on particular channel either be RX or TX line while IPC library lacks this feature as the purpose is strictly for data passing. Perhaps in the future, additional wrapper can be written to perform load balancing and filtering on IPC channel to mimic DPI library but for now IPC will only perform data passing while filtering and load balancing being done through DPI library.
+In high-level view, the obvious similarities between the two especially in communication methods, which are sending and receiving packets on particular channel (interface) on RX or TX line.
+There are few similarities between DPI and IPC to name the few in terms of communication channel features such as:
+- both provide a way to communicate either between processes, Virtual Machines or physical machines with 
+IPC having the limitation of providing inter-process communication only.
+- both having receive (rx) or transfer (tx) line with slightly different communication channel.
+- both perform queuing operations either in NIC or kernel.
+
+There are also many differences between DPI and IPC to name the few in terms of DPI vs IPC features such as:
+- DPI is built to perform filtering while IPC filtering must be done manually
+- DPI is built for load balancing and clustering while IPC filtering must be done manually
+
+Since IPC is more of queueing and data-passing, the user will have to select either to use DPI or IPC libraries with IPC.
+
+Note: 
+- This library will go through few iterations to make the API more generic.
+- The goal is not to make everything generic but to reach the goal of commonality for packet processing.
+- in the future, additional wrapper can be written to perform load balancing and filtering on IPC channel to mimic DPI library.
+
+## Components <a name="Components"></a>
 
 ![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/rxtxal/RXTXAL_stack.png)
 
@@ -33,7 +54,7 @@ TBD
 
 based on RXTXAL stack, packets leave/arrive from/to physical device, which is noted by logical port name. The packets might traverse through kernel (copied from one buffer to another) or DMAd (Direct Memory Accessed) and mmap (memory mapped) straight to the user space in this case it does not matter as the operation is being hidden and abstracted by Hardware abstraction layer (HAL) such as PF_RING or Intel DPDK library. The key to DPI abstraction API that it provides another thin layer of abstraction where it does not really matter what DPI or IPC library being used. As far as the user's concerned, just another communication channel with load balancing capability. 
 
-## Components <a name="Components"></a>
+## Component descriptions <a name="Componentdescriptions"></a>
 
 ### 1.DPI abstraction layer API
 ### 2.IPC abstraction layer API
