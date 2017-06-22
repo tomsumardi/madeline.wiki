@@ -1,7 +1,5 @@
 # Interface Packet Processing Service (IPPS)
 
-## Under Construction
-
 ##### Version 0.1, Author Tom Sumardi
 ##### TODO
 - References,
@@ -17,7 +15,7 @@
 6. [Component descriptions](#Componentdescriptions)
 7. [Communication handshakes](#Communicationhandshakes)
 
-##Introduction <a name="introduction"></a>
+## Introduction <a name="introduction"></a>
 This documentation intended to serve the purpose of giving detail level architecture description. 
 
 ## Conventions/Requirements <a name="Convention/Requirements"></a>
@@ -31,24 +29,25 @@ TBD
 
 ## Summary <a name="Summary"></a>
 
-![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/ipps/ipps_fig1.png)
+IPPS will be launched as a standalone process that pulls packets using RXTXAL DPI API. Packet filtering on the ingress is being done on the L2-L3 layer by specifying libpcap filtering syntax using RXTXAL DPI library per flow based on 4 tuples (src/dst MAC address, src/dst IP address). Load balancing and clustering will be supported on both the ingress and egress line of the logical interface through RXTXAL DPI library. Input and output line can support multiple logical interfaces. Any interesting packets will be passed from one pipeline to the next from IPPS to PPP or PHS if packet payload parsing is needed (L4 and above). Since load balancing and clustering is being done through RXTXAL DPI library using some type of unique id, multiple IPPS processes are recommended for performance gain.
+The packet flow will be in the following order:
+1. Configuration of RXTXAL DPI library for both input and output lines
+2. Packet comes in and passed to RXTXAL on the input line where RXTXAL performs filtering and load balancing on particular logical interface
+3. Packet being processed and additional operations such as IP address blacklisting can be done at the user level
+4. Packet comes out and passed to RXTXAL on the output line where RXTXAL performs load balancing if need be on particular logical interface
 
-                                  Figure 1 (packet flow)
-
-IPPS will be 
-
-
-IPPS will be launched as a process that pulls packets from SKB using pfring based on interface name within kernel space. First filtering being done on the packet layer by specifying libpcap filter syntax at the kernel level. After the packets are pulled, the packets go through series of filters on the user space. A load balancer is also added to load balance the packets per flow based on 4 tuples (src/dst MAC address, src/dst IP address). For example, any interesting packets will be passed from one pipeline to the next from IPPS to PPP. Any uninteresting packets are ignored. Future work might allow user level to tell kernel to ignore the flow.
+Note: current implementation support n-threads for no.2 to support RXTXAL IPC on the egress but threading might be removed in the future. 
 
 ## Components <a name="Components"></a>
-![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/ipps/ipps_fig2.png)
 
-                                  Figure 2 (component stack)
 
-- Background configuration/registration thread
-- RXTXAL RX and TX line configuration
-- RXTXAL packet L2-L3 processing and filtering
-- Logging
+                                  Figure 1 (component stack)
+
+1. Background configuration/registration thread
+2. RXTXAL input configuration, filtering and load balancing
+3. User level packet processing
+4. RXTXAL output configuration and load balancing
+5. Logging
 
 ## Component descriptions: <a name="Componentdescriptions"></a>
 
@@ -87,14 +86,24 @@ Below is the bi-directional communication between MS and IPPS:
 #### PHS -> MS configuration:
 - status (state-machine): loading, loaded, error
 
-### 2. RXTXAL RX and TX line configuration
-Performs kernel level configurations such mmap, interface, pcap filtering, ring buffers , stream flows, etc.
-
-### 3. RXTXAL packet L2-L3 processing and filtering configuration 
-Packet L2-L3 processing and filtering functionality (context) will exist within each load balancer (worker) thread. The idea is to pipeline incoming packets into a series of packet processing component and filters. As illustrated on figure 1, the packets are dissected and inspected from layer 2 up to layer 3.
+### 2. RXTXAL input configuration, filtering and load balancing
+Performs kernel level configurations such pcap filtering, load balancing, stream flows, logical interface, etc.
+Packet L2-L3 processing and filtering functionality (context) will exist within each load balancer.
 The filters will decide whether packets will be:
--	dropped, 
--	moved to Packet Payload Processing (PPP) component
+- dropped
+- moved to next processing component
+Packets received will be forwarded to user space component for user level packet processing.
+
+### 3. User level packet processing
+User level packet processing is an optional filter for the following purpose:
+- easy to implement filtering without having to dig into DPI library
+- supporting any features that might not be supported by RXTXAL library
+Packets received will be forwarded to RXTXAL output component for load balancing.
+
+### 4. RXTXAL output configuration and load balancing
+Performs kernel level configurations such load balancing, logical interface, etc. 
+Packets received will be forwarded to PPP or PHS.
+one example below shows packets are pipelined to PPP and then PHS.
 
 ![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/ipps/ipps_fig3.png)
 
