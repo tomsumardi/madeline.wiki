@@ -22,7 +22,7 @@ This documentation intended to serve the purpose of giving detail level architec
 - Performance bound
 - IPPS operation will involve partial kernel and user space
 - Bidirectional communication interface from MS to IPPS will be through AMQP
-- Unidirectional communication interface from IPPS to PPP will be through RXTXAL
+- Unidirectional communication interface from IPPS to PPP or another new components will be through RXTXAL
 
 ## Abbreviations <a name="Abbreviations"></a>
 TBD
@@ -54,7 +54,7 @@ Note: current implementation support n-threads for no.2 to support RXTXAL IPC on
 Background thread that is responsible for configuring and registering IPPS daemon, which uses AMQP as communication channel to the MS. 
 Responsibilities:
 - The only thread that is up and running when the daemon first started 
-- Pfring configuration
+- RXTXAL input and output channels configuration
 - Spawning multiple worker threads based on configuration given
 - Configures L2/L3 Filters
 - Idle once configuration and registration have been successfully applied
@@ -94,10 +94,8 @@ The filters will decide whether packets will be:
 Packets received will be forwarded to user space component for user level packet processing.
 
 ### 3. User level packet processing
-User level packet processing is an optional filter for the following purpose:
-- easy to implement filtering without having to dig into DPI library
-- supporting any features that might not be supported by RXTXAL library
-Packets received will be forwarded to RXTXAL output component for load balancing.
+User level packet processing is easy to implement filtering without having to dig into DPI library and also can 
+support any features that might not be supported by RXTXAL library. Any packets received will be forwarded to RXTXAL output component for load balancing.
 
 ### 4. RXTXAL output configuration and load balancing
 Performs kernel level configurations such load balancing, logical interface, etc. 
@@ -106,9 +104,9 @@ one example below shows packets are pipelined to PPP and then PHS.
 
 ![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/ipps/ipps_fig3.png)
 
-                                  Figure 3 (state machine)
+                                  Figure 3 (example)
 
-above explanation can be summarized with figure 3 diagram of state machine.
+above explanation can be summarized with figure 3 diagram example.
 ### 5. Logging
 TBD
 ##Communication handshakes: <a name="Communicationhandshakes"></a>
