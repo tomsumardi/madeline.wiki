@@ -13,9 +13,9 @@
 4. [Summary](#Summary)
 5. [Components](#Components)
 6. [Architecture](#Architecture)
-7. [Component descriptions](#Component descriptions)
-8. [Communication channels](#Communication channels)
-9. [Future work](#Future work)
+7. [Component descriptions](#Componentdescriptions)
+8. [Communication channels](#Communicationchannels)
+9. [Future work](#Futurework)
 10. [References](#References)
 
 ## Introduction <a name="introduction"></a>
@@ -53,7 +53,7 @@ Madeline is out-of/in-band inline (real time) packet router/recorder. The packet
                                               Figure 1
 
 
-## Component descriptions: <a name="Component descriptions"></a>
+## Component descriptions: <a name="Componentdescriptions"></a>
 
 ### 1. RXTX abstraction library (RXTXAL)
 RXTXAL is DPI translation and abstraction layer between the physical device and the application layer (IPPS, PPP, PHS, etc). PF_RING, DPDK, ZeroMQ, etc are few libraries being abstracted. The purpose of RXTXAL is to allow application layer to pull packets from SKB and/or send packets to the appropriate logical interface. From above diagram, RXTXAL layer exists as input and output layer for sending and receiving packets for all the components. 
@@ -88,7 +88,7 @@ MS manages configuration, registration and other management related operation. I
 ### 7.	Simulation
 TBD
 
-## Communication channels: <a name="Communication channels"></a>
+## Communication channels: <a name="Communicationchannels"></a>
 ####1. Low-performance communication through AMQP (rabbitMQ or kafka)
 - Configuration
 - Registration/discovery
@@ -110,7 +110,7 @@ From figure1, IPPS, PHS and CS first registers with MS server, after the first i
 -	PHS communicates with MS server through AMQP rabbitMQ or kafka. The communication channels are bi-directional.
 -	CS communicates with MS server through AMQP rabbitMQ or kafka. The communication channels are bi-directional.
 
-## Future work <a name="Future work"></a>
+## Future work <a name="Futurework"></a>
 - In-band solution
 - Web-caching server adapters (nginx, httpd, apache traffic server, etc)
 - https (TLS) packets capturing with datastore/openstack on the backend
