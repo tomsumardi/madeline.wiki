@@ -43,12 +43,14 @@ The packet flow will be in the following order:
 ## Component descriptions: <a name="Componentdescriptions"></a>
 
 ### 1. Background configuration/registration thread 
-Background thread is responsible for configuring and registering PPP component, which
-uses AMQP as communication channel to the MS. 
+Background thread is responsible for configuring and registering PPP component, which uses AMQP as communication channel to the MS. 
 Responsibilities:
-- Registers plugin information 
-- Configure/load plugin (default: HTTP plugin)  
-This thread will be idle once configuration and registration have been successfully applied. Configuration can only be done once PPP component has been successfully registered.
+- The only thread that is up and running when the daemon first started 
+- RXTXAL input and output channels configuration
+- Configure/load plugin (default: HTTP plugin)
+- Idle once configuration and registration have been successfully applied
+
+Configuration can only be done once PPP component has been successfully registered.
 
 #### state machine:
 
@@ -69,11 +71,7 @@ Below is the bi-directional communication between MS and PPP:
 
 #### MS -> PPP configuration:
 - plugin:
-    - L4-processor/filter binary
-    - Name
-    - ZeroMQ metadata
     - Version
-    - PHS uuid (PHS channel)
     - status (state-machine): loading, loaded, error
   
 #### PPP -> MS configuration:
