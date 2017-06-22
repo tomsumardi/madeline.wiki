@@ -10,7 +10,7 @@
 3. [Abbreviations](#Abbreviations)
 4. [Summary](#Summary)
 5. [Components](#Components)
-6. [Component descriptions](#Component descriptions)
+6. [Component descriptions](#Componentdescriptions)
 
 ## Introduction <a name="introduction"></a>
 This documentation intended to serve the purpose of giving detail level architecture description. 
@@ -18,32 +18,29 @@ This documentation intended to serve the purpose of giving detail level architec
 ## Conventions/Requirements <a name="Convention/Requirements"></a>
 - Performance bound
 - Bidirectional communication interface from MS to PPP will be through AMQP
-- Unidirectional communication interface from PPP to PHS will be through ZeroMQ
-- PHS is a service that plugs into PPP component
-- Packet outgoing interface will go through different interface than packet incoming interface
+- Unidirectional communication interface from PPP to PHS or another new component will be through RXTXAL
 - Default PPP plugin will be HTTP processing
 
 ## Abbreviations <a name="Abbreviations"></a>
 TBD
 
 ## Summary <a name="Summary"></a>
-PPP operation only involves user space and acts as plugin to the IPPS with “HTTP processing” as the default plugin. PPP can be null operation if no payload parsing to be done on the packet and by default set to process HTTP packet. It parses, dissects and applies regex on the packet payload (L4 payload) at user space level. It performs regex matching based on configuration given and determines if the packet needs to be passed to the PHS or not. 
-Example of PPP acting as packet injection plugin operation:
-- above L4 decoding
-- above L4 packet filtering
-- session correlation
+PPP main purpose is to filter packet payloads (above Layer 4) and perform any additional operations such as session tracking if need be. PPP will be launched as a standalone process that pulls packets using RXTXAL API with load balancing and clustering supported on both input and output lines through RXTXAL library. Input and output line should also support multiple communication channels. In order to achieve high level throughput performance, multiple IPPS can be launched together as standalone processes. 
+The packet flow will be in the following order:
+- Packet comes in and passed to RXTXAL on the input line where RXTXAL performs load balancing on communication channel(s)
+- Packet being filtered by plugin at user space with “HTTP processing” as the default plugin
+- Packet comes out and passed to RXTXAL on the output line where RXTXAL performs load balancing if need be on communication channel(s)
 
 ## Components <a name="Components"></a>
 
-![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/ppp/ppp_figure1.png)
-
          Figure 1 (component stack)
-- Background configuration/registration thread
-- L4 Packet Processing Plugin
-- ZeroMQ communication
-- Logging
+1. Background configuration/registration thread
+2. RXTXAL input configuration and load balancing
+3. User level Layer 4 protocol plugin
+4. RXTXAL output configuration and load balancing
+5. Logging
 
-## Component descriptions: <a name="Component descriptions"></a>
+## Component descriptions: <a name="Componentdescriptions"></a>
 
 ### 1. Background configuration/registration thread 
 Background thread is responsible for configuring and registering PPP component, which
@@ -82,13 +79,23 @@ Below is the bi-directional communication between MS and PPP:
 #### PPP -> MS configuration:
 - status (state-machine): loading, loaded, error
 
-### 2. L4 Packet Processing Plugin
-The plugin will perform L4 packet payload processing, which can be swapped based on request from the MS. Minimally, the plugin will be a binary L4-processor/filter coming from MS as input, which perform packet processing with processing logic to decide whether packets need to be dropped or passed to PHS, which will be the next and last processing in packet life cycle.
-IPPPS -> PPP packet:
-- pkt payload
+### 2. RXTXAL input configuration and load balancing
+Performs configurations for input channels and load balancing for all the input channels using RXTXAL library.
+Packets received will be forwarded to user space component for user level Layer 4 protocol plugin filtering.
 
-### 3. ZeroMQ communication
-The uni-direction communication channel between PPP and PHS will be done through zeroMQ. The relationships between PPP with PHS service will be one-to-one relationships with one IPPS thread owns one zeroMQ communication channel. The channel relationships will be based on zeroMQ metadata being supplied from MS.
+### 3. User level Layer 4 protocol plugin filtering
+The packets that are being serviced at user level can go through a chain of plugins. 
+It parses, dissects and applies regex on the packet payload (L4 payload) at user space level and performs regex matching based on 
+configuration given and determines if the packet needs to be passed to the PHS or not. 
+Example of PPP responsibility as packet filtering through http plugin operation:
+- above L4 decoding
+- session correlation
+- above L4 packet filtering
+Packets received will be forwarded to RXTXAL output component for load balancing.
 
-### 4.	Logging
+### 4. RXTXAL output configuration and load balancing
+Performs configurations for output channels and load balancing for all the output channels using RXTXAL library.
+Packets received can be forwarded to another PPP, PHS or new component.
+
+### 5.	Logging
 TBD
