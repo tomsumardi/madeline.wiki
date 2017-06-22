@@ -27,7 +27,7 @@ TBD
 
 ## Summary <a name="Summary"></a>
 
-![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/ipps/ipps_fig2.png)
+![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/rxtxal/RXTXAL_stack.png)
 
                                   Figure 1 (component stack)
 
