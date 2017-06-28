@@ -20,6 +20,7 @@ This documentation intended to serve the purpose of giving detail level architec
 - Performance bound
 - Abstraction layer to Deep Packet Inspection (DPI) libraries such as DPDK and PF_RING
 - Abstraction layer to Inter Process Communication (IPC) libraries such ZeroMQ
+- Abstraction layer to other new libraries such as straight through access to kernel socket if need be
 - fundamental communication methods between application layer processes
 - use case: DPI-IPPS communication with PPP
 
@@ -27,7 +28,7 @@ This documentation intended to serve the purpose of giving detail level architec
 TBD
 
 ## Summary <a name="Summary"></a>
-The purpose for creating RXTXAL library is to abstract underneath DPI or IPC libraries and since the information being passed is RAW packet therefore having abstraction library will give application layer the flexibility in terms of data passing methods, which enables each application to be entirely standalone. Most DPI library comes with filtering and load balancing on particular channel either be RX or TX line while IPC library lacks this feature as the purpose is strictly for data passing. Perhaps in the future, additional wrapper can be written to perform load balancing and filtering on IPC channel to mimic DPI library but for now IPC will only perform data passing while filtering and load balancing being done through DPI library.
+The purpose for creating RXTXAL library is to abstract underneath DPI, IPC or other new libraries and since the information being passed is RAW packet therefore having abstraction library will give application layer the flexibility in terms of data passing methods, which enables each application to be entirely standalone. Most DPI library comes with filtering and load balancing on particular channel either be RX or TX line while IPC library lacks this feature as the purpose is strictly for data passing. Perhaps in the future, additional wrapper can be written to perform load balancing and filtering on IPC channel to mimic DPI library but for now IPC will only perform data passing while filtering and load balancing being done through DPI library.
 
 Few similarities between DPI and IPC to name the few in terms of communication channel features such as:
 - both provide a way to communicate either between processes, Virtual Machines or physical machines with 
@@ -45,6 +46,7 @@ Note:
 - This library will go through few iterations to make the API more generic.
 - The goal is not to make everything generic but to reach the goal of commonality for packet processing.
 - in the future, additional wrapper can be written to perform load balancing and filtering on IPC channel to mimic DPI library.
+- new abstraction can be added such as straight through access to the kernel if need be.
 
 ## Components <a name="Components"></a>
 
@@ -58,6 +60,7 @@ based on RXTXAL stack, packets leave/arrive from/to physical device, which is no
 
 ### 1.DPI abstraction layer API
 ### 2.IPC abstraction layer API
+### 3.other or straight through API
 
 ## Use Case <a name="UseCase"></a>
 ### DPI - IPPS communication with PPP
