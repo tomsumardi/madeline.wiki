@@ -1,6 +1,5 @@
 # RX TX Abstraction Layer (RXTXAL)
 
-##### Version 0.1, Author Tom Sumardi
 ##### TODO
 - References,
 
@@ -59,6 +58,57 @@ based on RXTXAL stack, packets leave/arrive from/to physical device, which is no
 ## Component descriptions <a name="Componentdescriptions"></a>
 
 ### 1.DPI abstraction layer API
+DPI abstraction layer will be perform filtering, load-balancing, QinQ VLAN stacking and Layer 3 and filtering  on multiple logical interfaces. 
+
+Example :
+below example illustrates I/O driver:
+- receiving packets from interface enp0s3 on rx-line 
+- sending packets to enp0s9 on tx-line
+- binding the interface to process core with binding id
+- load-balancing can be done within NIC or kernel by specifying cluster id, which load balance the packet traffic.
+- pushing and popping QinQ VLAN tag
+- filtering on Layer 3 and 4
+
+```
+{
+...
+  "io_drivers": {
+      "dpi_input": {
+        "direction": "rx",
+        "core_bind_id":1,
+        "watermark": 100,
+        "poll_wait_msec":10,
+        "ring_cluster_id":55,
+        "intf_names": ["enp0s3"],
+        "qinq_vlan_push": {
+          "tpid": "0x8100",
+          "pcp": 4,
+          "dei": 0,
+          "vid": 254
+        },
+        "pcap_filters": [
+          "tcp port 80",
+          "udp port 80"
+        ]
+      },
+      "dpi_output": {
+        "direction": "tx",
+        "core_bind_id":2,
+        "watermark": 1000,
+        "poll_wait_msec":100,
+        "ring_cluster_id":80,
+        "intf_names": ["enp0s9"],
+        "qinq_vlan_pop": {
+          "tpid": "0x8100",
+          "pcp": 4,
+          "dei": 0,
+          "vid": 254
+        }
+      }
+  }
+...
+}
+```
 ### 2.IPC abstraction layer API
 ### 3.other or straight through API
 
