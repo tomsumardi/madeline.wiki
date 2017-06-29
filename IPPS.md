@@ -127,6 +127,25 @@ above explanation can be summarized with figure 3 diagram example.
 ### 5. Logging
 C++ open source spdlog library
 
+Example configuration:
+- location: /tmp/ipps
+- size: 10 MB
+- max log rotate: 5
+- log level: debug
+
+```
+{
+  "version": "1.0.1",
+  "log": {
+    "dir_location": "/tmp/ipps",
+    "size_mb": 10,
+    "num": 5,
+    "level": "debug"
+  },
+  ...
+}
+```
+
 `example format:  [date] [location] [debug level]`
 
 `[2017-02-10 01:15:06.916] [/tmp/ipps/ppthd_0] [info]`
