@@ -44,19 +44,22 @@ Based on application goal, PHS plugin can be in "passive" or "active" mode. In "
 ### 1. Background configuration/registration thread 
 Background thread is responsible for configuring and registering PHS component, which uses AMQP as communication channel to the MS. 
 Responsibilities:
-- Registers plugin information 
-- Configure plugin (default: Pkt-Inj plugin)  
-This thread will be idle once configuration and registration have been successfully applied. 
+- The only thread that is up and running when the daemon first started 
+- RXTXAL input and output channels configuration
+- Configure plugin (default: 'null' plugin)  
+- Idle once configuration and registration have been successfully applied
+
 Configuration can only be done once PHS component has been successfully registered.
 
 #### state machine:
 
-
-		|----------------|			|-----------|
-               down -> up -> registering -> registered -> loading -> loaded 
- 		|							|			
-					error
-
+```
+		  |----------------|			     |-----------|
+                down -> up -> registering -> registered -> loading -> loaded 
+ 		   |	|	|		  |		|	|
+                    ------------------------------|----------------------		
+						error
+```
 Below is the bi-directional communication between MS and PPP: 
 
 #### PHS -> MS registration:
@@ -67,11 +70,10 @@ Below is the bi-directional communication between MS and PPP:
 - status (state-machine): registering, registered, error
 
 #### MS -> PHS configuration:
-- plugin:
-    - Name
-    - Version
-    - status (state-machine): loading, loaded, error
-  
+- RXTXAL
+- User level vendor specific service plugin
+- logging
+
 #### PHS -> MS configuration:
 - status (state-machine): loading, loaded, error
 
