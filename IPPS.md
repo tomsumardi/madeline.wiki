@@ -93,9 +93,26 @@ The filters will decide whether packets will be:
 - moved to next processing component
 Packets received will be forwarded to user space component for user level packet processing.
 
+Note: It is possible to perform L4 filtering but for the sake of modularity and performance, it is highly recommended that L4 or above and payload processing operations being done on the next component, which can be utilized to bypass L2-L3 parsing and focus more on payload processing.
+
 ### 3. User level packet processing
 User level packet processing is easy to implement filtering without having to dig into DPI library and also can 
 support any features that might not be supported by RXTXAL library. Any packets received will be forwarded to RXTXAL output component for load balancing.
+
+example:
+blacklisting IP address can be done at this layer before packets are being forwarded to next component. Other user level functionality can be added here such as packet statistics.
+```
+{
+  "version": "1.0.1",
+...
+  "filters": {
+    "l3_blacklists": [
+      "192.168.56.2",
+      "192.168.56.3"
+    ]
+  }
+}
+```
 
 ### 4. RXTXAL output configuration and load balancing
 Performs kernel level configurations such load balancing, logical interface, etc. 
