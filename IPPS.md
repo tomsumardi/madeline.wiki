@@ -79,6 +79,7 @@ Below is the bi-directional communication between MS and IPPS:
 #### MS -> IPPS configuration:
 - RXTXAL
 - user space filters
+- logging
 
 #### IPPS -> MS configuration:
 - status (state-machine): loading, loaded, error
