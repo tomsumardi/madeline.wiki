@@ -1,6 +1,5 @@
 # Packet routing and recorder
 
-##### Version 0.1, Author Tom Sumardi
 ##### TODO
 - References, 
 - abbreviations, 
@@ -43,8 +42,6 @@ Madeline is out-of/in-band inline (real time) packet router/recorder. The packet
 3. Packet Payload Processing (PPP)
 4. Packet Handling Service (PHS)
 5. Management Server (MS)
-6. Caching Server (CS)
-7. Simulation (SIM)
 
 ## Architecture <a name="Architecture"></a>
 
@@ -75,18 +72,14 @@ Example of PHS acting as packet injection plugin operation:
 -	Redirection packet generation
 -	raw packet vector injection
 
-### 5.	Caching Server (CS):
-CS will download content first time the server sees video traffic by asking the origin server for the content. After the first time, the caching server will just replay the traffic from the caching server. 
+On transparent caching case, caching server will download content first time the server sees video traffic by asking the origin server for the content. After the first time, the caching server will just replay the traffic from the caching server. 
 
-### 6.	Management server (MS)
+### 5.	Management server (MS)
 MS manages configuration, registration and other management related operation. It serves as REST API central endpoint entry point performing the following operations:
 + Configuration management.
 + Endpoint registration and discovery.
 + Health-wellness.
 + Resource statistics
-
-### 7.	Simulation
-TBD
 
 ## Communication channels: <a name="Communicationchannels"></a>
 #### 1. Low-performance communication through AMQP (rabbitMQ or kafka)
