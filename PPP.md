@@ -1,7 +1,5 @@
 # Packet Payload Processing (PPP)
 
-##### Version 0.1, Author Tom Sumardi
-
 ## Table of Contents
 1. [Introduction](#Introduction)
 2. [Convention/Requirements](#Convention/Requirements)
