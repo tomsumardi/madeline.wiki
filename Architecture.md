@@ -56,7 +56,7 @@ Madeline is out-of/in-band inline (real time) packet router/recorder. The packet
 RXTXAL is DPI translation and abstraction layer between the physical device and the application layer (IPPS, PPP, PHS, etc). PF_RING, DPDK, ZeroMQ, etc are few libraries being abstracted. The purpose of RXTXAL is to allow application layer to pull packets from SKB and/or send packets to the appropriate logical interface. From above diagram, RXTXAL layer exists as input and output layer for sending and receiving packets for all the components. 
 
 ### 2. Interface Packet Processing Service (IPPS):
-IPPS main purpose is to process L2-L4 packets with filtering being done through RXTXAL. First filtering being done on the packet layer by specifying libpcap for example or other filtering syntax. Load balancing of packets will be based on 4 tuples (src/dst MAC address, src/dst IP address) being done through RXTXAL also.
+IPPS main purpose is to process L2-L3 packets with filtering being done through RXTXAL. First filtering being done on the packet layer by specifying libpcap for example or other filtering syntax. Load balancing of packets will be based on 4 tuples (src/dst MAC address, src/dst IP address) being done through RXTXAL also.
 
 ### 3.	Packet Payload Processing (PPP):
 PPP filters the packet by parsing, dissecting and applying regex operations on the packet payload (L4 payload) at user space level. It performs regex matching based on configuration given and determines if the packet needs to be passed to the next pipeline. It is extendable through plugins being used for parsing and filtering operations such as http, SIP, etc.
