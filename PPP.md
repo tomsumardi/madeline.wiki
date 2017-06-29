@@ -52,12 +52,13 @@ Configuration can only be done once PPP component has been successfully register
 
 #### state machine:
 
-
-		|----------------|			|-----------|
+```
+		  |----------------|			     |-----------|
                 down -> up -> registering -> registered -> loading -> loaded 
- 			|							|			
+ 		   |	|	|		  |		|	|
+                    ------------------------------|----------------------		
 						error
-
+```
 Below is the bi-directional communication between MS and PPP: 
 
 #### PPP -> MS registration:
@@ -68,9 +69,9 @@ Below is the bi-directional communication between MS and PPP:
 - status (state-machine): registering, registered, error
 
 #### MS -> PPP configuration:
-- plugin:
-    - Version
-    - status (state-machine): loading, loaded, error
+- RXTXAL
+- User level Layer 4 protocol plugin
+- logging
   
 #### PPP -> MS configuration:
 - status (state-machine): loading, loaded, error
