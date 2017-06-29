@@ -31,6 +31,8 @@ The packet flow will be in the following order:
 
 ## Components <a name="Components"></a>
 
+![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/ppp/ppp.png)
+
          Figure 1 (component stack)
 1. Background configuration/registration thread
 2. RXTXAL input configuration and load balancing
