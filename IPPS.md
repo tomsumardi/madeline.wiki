@@ -1,6 +1,5 @@
 # Interface Packet Processing Service (IPPS)
 
-##### Version 0.1, Author Tom Sumardi
 ##### TODO
 - References,
 - REST API,
