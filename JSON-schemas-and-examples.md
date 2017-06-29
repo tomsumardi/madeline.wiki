@@ -277,7 +277,7 @@ example <a name="IPPSexample"></a>:
         "watermark": 1000,
         "poll_wait_msec":100,
         "ring_cluster_id":80,
-        "intf_names": ["enp0s9"]
+        "intf_names": ["enp0s3"]
       }
   },
   "filters": {
@@ -587,7 +587,7 @@ example <a name="PPPexample"></a>:
   },
   "io_drivers": {
       "dpi_input": {
-        "direction": "rx",
+        "direction": "tx",
         "core_bind_id":1,
         "watermark": 100,
         "poll_wait_msec":10,
@@ -599,12 +599,12 @@ example <a name="PPPexample"></a>:
         ]
       },
       "dpi_output": {
-        "direction": "tx",
+        "direction": "rx",
         "core_bind_id":2,
         "watermark": 1000,
         "poll_wait_msec":100,
         "ring_cluster_id":80,
-        "intf_names": ["enp0s9"],
+        "intf_names": ["enp0s4"],
         "qinq_vlan_push": {
           "tpid": "0x8100",
           "pcp": 4,
@@ -905,7 +905,7 @@ example1 <a name="PHSexample1"></a>:
         "watermark": 100,
         "poll_wait_msec":10,
         "ring_cluster_id":55,
-        "intf_names": ["enp0s3"]
+        "intf_names": ["enp0s4"]
       },
       "st_output": {
         "name": "libceph"
@@ -940,7 +940,7 @@ example2 <a name="PHSexample2"></a>:
         "watermark": 100,
         "poll_wait_msec":10,
         "ring_cluster_id":55,
-        "intf_names": ["enp0s3"],
+        "intf_names": ["enp0s4"],
         "qinq_vlan_pop": {
           "tpid": "0x8100",
           "pcp": 4,
@@ -954,7 +954,7 @@ example2 <a name="PHSexample2"></a>:
         "watermark": 1000,
         "poll_wait_msec":100,
         "ring_cluster_id":80,
-        "intf_names": ["enp0s9"]
+        "intf_names": ["enp0s4"]
       }
   },
   "plugins":
