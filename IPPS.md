@@ -39,6 +39,7 @@ Note: current implementation support n-threads for no.2 to support RXTXAL IPC on
 
 ## Components <a name="Components"></a>
 
+![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/ipps/ipps.png)
 
                                   Figure 1 (component stack)
 
