@@ -87,7 +87,7 @@ example:
   ...
   "io_drivers": {
       "dpi_input": {
-        "direction": "rx",
+        "direction": "tx",
         "core_bind_id":1,
         "watermark": 100,
         "poll_wait_msec":10,
@@ -156,12 +156,12 @@ example:
   "io_drivers": {
       ...
       "dpi_output": {
-        "direction": "tx",
+        "direction": "rx",
         "core_bind_id":2,
         "watermark": 1000,
         "poll_wait_msec":100,
         "ring_cluster_id":80,
-        "intf_names": ["enp0s9"],
+        "intf_names": ["enp0s4"],
         "qinq_vlan_push": {
           "tpid": "0x8100",
           "pcp": 4,
