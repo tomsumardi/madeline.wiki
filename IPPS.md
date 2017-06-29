@@ -80,6 +80,9 @@ Below is the bi-directional communication between MS and IPPS:
 - RXTXAL
 - user space filters
 
+#### IPPS -> MS configuration:
+- status (state-machine): loading, loaded, error
+
 ### 2. RXTXAL input configuration, filtering and load balancing
 Performs kernel level configurations such pcap filtering, load balancing, stream flows, logical interface, etc.
 Packet L2-L3 processing and filtering functionality (context) will exist within each load balancer.
