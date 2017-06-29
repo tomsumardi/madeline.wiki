@@ -142,4 +142,5 @@ Below example illustrates DPI/Straight-through mix I/O driver:
 
                                   Figure 2 (packet flow)
 
+Note: above example goes through kernel instead of physical NIC.
 IPPS will be launched as daemon that pulls packets from SKB using pfring based on interface name within kernel space. First filtering being done on the packet layer by specifying libpcap filter syntax at the kernel level. After the packets are pulled, the packets go through series of filters. A load balancer is also added to load balance the packets per flow based on 4 tuples (src/dst MAC address, src/dst IP address). For example, any interesting packets will be passed from one pipeline to the next from IPPS to PPP. Any uninteresting packets are ignored.
