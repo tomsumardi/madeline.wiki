@@ -1,6 +1,18 @@
 ## JSON schemas and examples
-### 1. IPPS:
-schema:
+
+## Table of Contents
+1. [IPPS](#IPPS)
+- [schema](#IPPSschema)
+- [example](#IPPSexample)
+2. [PPP](#PPP)
+- [schema](#PPPschema)
+- [example](#PPPexample)
+3. [PHS](#PHS)
+- [schema](#PHSschema)
+- [example](#PHSexample)
+
+## 1. IPPS <a name="IPPS"></a>
+schema <a name="IPPSschema"></a>:
 ```
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
@@ -239,7 +251,7 @@ schema:
   ]
 }
 ```
-example:
+example <a name="IPPSexample"></a>:
 ```
 {
   "version": "1.0.1",
@@ -275,8 +287,8 @@ example:
   }
 }
 ```
-### 1. PPP:
-schema:
+## 2. PPP <a name="PPP"></a>
+schema <a name="PPPschema"></a>:
 ```
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
@@ -562,7 +574,7 @@ schema:
   ]
 }
 ```
-example:
+example <a name="PPPexample"></a>:
 ```
 {
   "version": "1.0.0",
@@ -626,4 +638,12 @@ example:
     }
   ]
 }
+```
+
+## 1. PHS <a name="PHS"></a>
+schema <a name="PHSschema"></a>:
+```
+```
+example <a name="PHSexample"></a>:
+```
 ```
