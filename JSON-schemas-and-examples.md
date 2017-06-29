@@ -268,7 +268,11 @@ example <a name="IPPSexample"></a>:
         "watermark": 100,
         "poll_wait_msec":10,
         "ring_cluster_id":55,
-        "intf_names": ["enp0s3"]
+        "intf_names": ["enp0s3"],
+        "pcap_filters": [
+          "tcp port 80",
+          "udp port 80"
+        ]
       },
       "dpi_output": {
         "direction": "tx",
@@ -591,11 +595,7 @@ example <a name="PPPexample"></a>:
         "watermark": 100,
         "poll_wait_msec":10,
         "ring_cluster_id":55,
-        "intf_names": ["enp0s3"],
-        "pcap_filters": [
-          "tcp port 80",
-          "udp port 80"
-        ]
+        "intf_names": ["enp0s3"]
       },
       "dpi_output": {
         "direction": "tx",
