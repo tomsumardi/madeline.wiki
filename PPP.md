@@ -177,6 +177,24 @@ example:
 ### 5.	Logging
 C++ open source spdlog library
 
+Example configuration:
+- location: /tmp/ppp
+- size: 10 MB
+- max log rotate: 5
+- log level: debug
+
+```
+{
+  "version": "1.0.0",
+  "log": {
+    "dir_location": "/tmp/ppp",
+    "size_mb": 10,
+    "num": 5,
+    "level": "debug"
+  },
+  ...
+}
+```
 `example format:  [date] [location] [debug level]`
 
 `[2017-02-10 01:15:06.916] [/tmp/ipps/ppthd_0] [info]`
