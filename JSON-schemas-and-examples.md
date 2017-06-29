@@ -516,7 +516,7 @@ schema <a name="PPPschema"></a>:
             "type": "object",
             "properties": {
                 "type": {
-                    "description": "type of plugin",
+                    "description": "type of plugin with OR select operation",
                     "type": "string"
                 },
                 "services": {
