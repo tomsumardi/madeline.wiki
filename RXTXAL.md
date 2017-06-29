@@ -60,8 +60,7 @@ based on RXTXAL stack, packets leave/arrive from/to physical device, which is no
 ### 1.DPI abstraction layer API
 DPI abstraction layer will be perform filtering, load-balancing, QinQ VLAN stacking and Layer 3 and filtering  on multiple logical interfaces. 
 
-Example :
-below example illustrates I/O driver:
+Below example illustrates DPI I/O driver:
 - receiving packets from interface enp0s3 on rx-line 
 - sending packets to enp0s9 on tx-line
 - binding the interface to process core with binding id
@@ -110,7 +109,32 @@ below example illustrates I/O driver:
 }
 ```
 ### 2.IPC abstraction layer API
-### 3.other or straight through API
+### 3.Straight-through API
+Straight-through can be used to communicate with 3rd party solutions such as ceph, open-stack, etc directly. It can be mixed match with DPI.
+
+Below example illustrates DPI/Straight-through mix I/O driver:
+- receiving packets on enp0s3 rx-line, binding the interface to process core with binding id and load-balancing can be done within NIC or kernel by specifying cluster id, which load balance the packet traffic, pushing and popping QinQ VLAN tag, etc
+- sending packets to 3rd party solution through kernel socket
+
+```
+{
+...
+  "io_drivers": {
+      "dpi_input": {
+        "direction": "rx",
+        "core_bind_id":1,
+        "watermark": 100,
+        "poll_wait_msec":10,
+        "ring_cluster_id":55,
+        "intf_names": ["enp0s3"]
+      },
+      "st_output": {
+        "name": "libceph"
+      }
+  },
+...
+}
+```
 
 ## Use Case <a name="UseCase"></a>
 ### DPI - IPPS communication with PPP
