@@ -91,8 +91,28 @@ Packet L2-L3 processing and filtering functionality (context) will exist within 
 The filters will decide whether packets will be:
 - dropped
 - moved to next processing component
+
 Packets received will be forwarded to user space component for user level packet processing.
 
+example:
+```
+{
+  "version": "1.0.1",
+...
+  "io_drivers": {
+      "dpi_input": {
+        "direction": "rx",
+        "core_bind_id":1,
+        "watermark": 100,
+        "poll_wait_msec":10,
+        "ring_cluster_id":55,
+        "intf_names": ["enp0s3"]
+      },
+...
+  },
+...
+}
+```
 Note: It is possible to perform L4 filtering but for the sake of modularity and performance, it is highly recommended that L4 or above and payload processing operations being done on the next component, which can be utilized to bypass L2-L3 parsing and focus more on payload processing.
 
 ### 3. User level packet processing
@@ -115,13 +135,27 @@ blacklisting IP address can be done at this layer before packets are being forwa
 ```
 
 ### 4. RXTXAL output configuration and load balancing
-Performs kernel level configurations such load balancing, logical interface, etc. 
-Packets received will be forwarded to PPP or PHS.
-one example below shows packets are pipelined to PPP and then PHS.
+Performs kernel level configurations such load balancing, logical interface, etc. Packets received will be forwarded to next component, which can be PHS, PPP or other component.
 
-![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/ipps/ipps_fig3.png)
-
-                                  Figure 3 (example)
+example:
+```
+{
+  "version": "1.0.1",
+  ...
+  "io_drivers": {
+...
+      "dpi_output": {
+        "direction": "tx",
+        "core_bind_id":2,
+        "watermark": 1000,
+        "poll_wait_msec":100,
+        "ring_cluster_id":80,
+        "intf_names": ["enp0s3"]
+      }
+  },
+...
+}
+```
 
 above explanation can be summarized with figure 3 diagram example.
 ### 5. Logging
