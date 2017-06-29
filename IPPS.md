@@ -60,11 +60,13 @@ Responsibilities:
 - Idle once configuration and registration have been successfully applied
 
 #### state machine:
-		|----------------|			|-----------|
+```
+		  |----------------|			     |-----------|
                 down -> up -> registering -> registered -> loading -> loaded 
- 		|							|			
+ 		   |	|	|		  |		|	|
+                    ------------------------------|----------------------		
 						error
-
+```
 Below is the bi-directional communication between MS and IPPS: 
 
 #### IPPS -> MS registration:
@@ -75,15 +77,8 @@ Below is the bi-directional communication between MS and IPPS:
 - status (state-machine): registering, registered, error
 
 #### MS -> IPPS configuration:
-- pfring
-    - Monitoring network interface(s)
-    - Libpcap ruleset
-    - Packet hash flow
-    - ??
-- L2-L3 rulesets
-
-#### PHS -> MS configuration:
-- status (state-machine): loading, loaded, error
+- RXTXAL
+- user space filters
 
 ### 2. RXTXAL input configuration, filtering and load balancing
 Performs kernel level configurations such pcap filtering, load balancing, stream flows, logical interface, etc.
@@ -186,7 +181,7 @@ Example configuration:
 
 ## Communication handshakes: <a name="Communicationhandshakes"></a>
 Ladder Diagram: TODO
-- Daemon to Management Server (MS)
+- IPPS to MS
 
         -> POST http://localhost:9494/api/v1/1/endpoint/register 
         '{"arguments": 
@@ -205,7 +200,7 @@ Ladder Diagram: TODO
         }'
         <-- OK {"sts":"success", "message":"success"}, {"sts": "error", "message":"resource unavailable"}
     
-- Management Server (MS) to Daemon
+- MS to IPPS
     
         -> POST http://localhost:9494/api/v1/1/endpoint/alive
         '{"arguments": 
