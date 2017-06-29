@@ -5,8 +5,8 @@
 2. [Convention/Requirements](#Convention/Requirements)
 3. [Abbreviations](#Abbreviations)
 4. [Summary](#Summary)
-5. [Components](#Components)
-6. [Architecture](#Architecture)
+5. [Component Overview](#ComponentOverview)
+6. [Components](#Components)
 7. [Component descriptions](#Componentdescriptions)
 8. [Communication channels](#Communicationchannels)
 9. [Future work](#Futurework)
@@ -31,19 +31,19 @@ Madeline is out-of/in-band inline (real time) packet router/recorder. The packet
 - In active mode, it can be used to perform OTT Video (MPEG-DASH/apple HLS/etc) caching based on regular expression or ip address/port tuple logic rulesets by injecting data into the packet payload. 
 - In passive mode, it can be used to perform traffic recording using object store storage backend.
 
-## Components <a name="Components"></a>
-1. RXTX abstraction library (RXTXAL)
-2. Interface Packet Processing Service (IPPS)
-3. Packet Payload Processing (PPP)
-4. Packet Handling Service (PHS)
-5. Management Server (MS)
-
-## Architecture <a name="Architecture"></a>
+## Component Overview <a name="ComponentOverview"></a>
 
 ![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/home/madeline_fig1.png)
 
                                               Figure 1
 
+## Components <a name="Components"></a>
+
+1. RXTX abstraction library (RXTXAL)
+2. Interface Packet Processing Service (IPPS)
+3. Packet Payload Processing (PPP)
+4. Packet Handling Service (PHS)
+5. Management Server (MS)
 
 ## Component descriptions: <a name="Componentdescriptions"></a>
 
