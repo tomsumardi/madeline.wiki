@@ -1,7 +1,5 @@
 # Packet Handling Service (PHS)
 
-##### Version 0.1, Author Tom Sumardi
-
 ## Table of Contents
 1. [Introduction](#Introduction)
 2. [Convention/Requirements](#Convention/Requirements)
@@ -32,6 +30,7 @@ Based on application goal, PHS plugin can be in "passive" or "active" mode. In "
 
 ## Components <a name="Components"></a>
 
+![](https://github.com/tomsumardi/madeline/blob/master/design/diagrams/phs/phs.png)
 
            Figure 1 (component stack)
 1. Background configuration/registration thread
