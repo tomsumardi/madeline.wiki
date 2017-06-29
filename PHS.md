@@ -79,14 +79,101 @@ Below is the bi-directional communication between MS and PPP:
 Performs configurations for input channels and load balancing for all the input channels using RXTXAL library.
 Packets received will be forwarded to user space component for user level Layer 4 protocol plugin processing.
 
+example:
+```
+{
+  "version": "1.0.0",
+...
+  "io_drivers": {
+      "dpi_input": {
+        "direction": "rx",
+        "core_bind_id":1,
+        "watermark": 100,
+        "poll_wait_msec":10,
+        "ring_cluster_id":55,
+        "intf_names": ["enp0s4"],
+        "qinq_vlan_pop": {
+          "tpid": "0x8100",
+          "pcp": 4,
+          "dei": 0,
+          "vid": 254
+        }
+      },
+...
+  },
+...
+}
+```
+
 ### 3. Packet Handling Plugin
 The packet handling plugin acts as a broker to 3rd party vendor specific services. The plugin will need to be implemented to meet the 
 specifications of target endpoint service and the responsibility of PHS to send the processed message to the final endpoint node. 
 The endpoint can be caching server, storage backend, etc. 
 
+example1:
+```
+{
+  "version": "1.0.0",
+...
+  "plugins":
+  {
+    "type": "http_inj",
+    "services": [{
+        "name": "hbo_driver",
+        "src_ipaddr_repl": "",
+        "dst_ipaddr_repl": "",
+        "src_port_repl": 80,
+        "dst_port_repl": 765,
+        "regex_payload_repl": {
+          "url": [],
+          "header": [],
+          "body": []
+       }
+    }]
+  }
+}
+```
+
+example2:
+```
+{
+  "version": "1.0.0",
+...
+  "plugins":
+  {
+    "type": "object_store",
+    "services": [
+      {
+        "name": "ceph_driver"
+      }
+    ]
+  }
+}
+```
+
 ### 4. RXTXAL output configuration and load balancing
 Performs configurations for output channels and load balancing for all the output channels using RXTXAL library.
 Plugin can forward packets to new component or 3rd party service.
+
+example:
+```
+{
+  "version": "1.0.0",
+...
+  "io_drivers": {
+...
+      "dpi_output": {
+        "direction": "tx",
+        "core_bind_id":2,
+        "watermark": 1000,
+        "poll_wait_msec":100,
+        "ring_cluster_id":80,
+        "intf_names": ["enp0s4"]
+      }
+  },
+...
+}
+```
 
 ### 5. Logging
 C++ open source spdlog library
