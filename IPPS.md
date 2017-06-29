@@ -1,10 +1,5 @@
 # Interface Packet Processing Service (IPPS)
 
-##### TODO
-- References,
-- REST API,
-- Communication handshakes
-
 ## Table of Contents
 1. [Introduction](#Introduction)
 2. [Conventions/Requirements](#Conventions/Requirements)
@@ -12,7 +7,6 @@
 4. [Summary](#Summary)
 5. [Components](#Components)
 6. [Component descriptions](#Componentdescriptions)
-7. [Communication handshakes](#Communicationhandshakes)
 
 ## Introduction <a name="introduction"></a>
 This documentation intended to serve the purpose of giving detail level architecture description. 
@@ -182,35 +176,3 @@ Example configuration:
 `example format:  [date] [location] [debug level]`
 
 `[2017-02-10 01:15:06.916] [/tmp/ipps/ppthd_0] [info]`
-
-## Communication handshakes: <a name="Communicationhandshakes"></a>
-Ladder Diagram: TODO
-- IPPS to MS
-
-        -> POST http://localhost:9494/api/v1/1/endpoint/register 
-        '{"arguments": 
-           {
-            "component": "ipps", "guid":"392846198346912"
-           } 
-        }'
-        <-- OK {"sts":"success", "message":"success"}, {"sts": "error", "message":"resource unavailable"}
-    
-        -> POST http://localhost:9494/api/v1/1/endpoint/configure
-        '{"arguments": 
-           {
-            "component": "ipps", "guid":"392846198346912", "config":"{    }"
-           },
-           "config":"{    }"
-        }'
-        <-- OK {"sts":"success", "message":"success"}, {"sts": "error", "message":"resource unavailable"}
-    
-- MS to IPPS
-    
-        -> POST http://localhost:9494/api/v1/1/endpoint/alive
-        '{"arguments": 
-           {
-            "component": "ms", "guid":"56e56546646454"
-           } 
-        }'
-        <-- OK {"sts":"success"}, {"sts": "error", "message":"resource unaivaiable"}
-
