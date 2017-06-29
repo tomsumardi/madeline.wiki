@@ -256,11 +256,7 @@ example:
         "watermark": 100,
         "poll_wait_msec":10,
         "ring_cluster_id":55,
-        "intf_names": ["enp0s3"],
-        "pcap_filters": [
-          "tcp port 80",
-          "udp port 80"
-        ]
+        "intf_names": ["enp0s3"]
       },
       "dpi_output": {
         "direction": "tx",
@@ -384,7 +380,6 @@ schema:
                   "watermark",
                   "poll_wait_msec",
                   "ring_cluster_id",
-                  "pcap_filters",
                   "intf_names"
               ]
           },
