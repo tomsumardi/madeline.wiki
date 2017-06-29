@@ -2,8 +2,7 @@
 
 ##### TODO
 - References, 
-- abbreviations, 
-- simulation
+- abbreviations
 
 ## Table of Contents
 1. [Introduction](#Introduction)
@@ -88,28 +87,23 @@ MS manages configuration, registration and other management related operation. I
 - Health-wellness
 - Resource statistics
 
+Inter Process Communication (IPC) channels:
+-	IPPS communicates with MS server through AMQP rabbitMQ or kafka. The communication channels are bi-directional.
+-	PPP communicates with MS server through AMQP rabbitMQ or kafka. The communication channels are bi-directional.
+-	PHS communicates with MS server through AMQP rabbitMQ or kafka. The communication channels are bi-directional.
+
 #### 2. High performance communication through RXTXAL
 - PF_RING
 - DPDK
 - ZeroMQ
 
 #### 3. Management communication through REST API
-- User input REST commands to the management server
-
-From figure1, IPPS, PHS and CS first registers with MS server, after the first initiation the MS server will periodically query all of them through AMQP communication channel.
-
-#### Inter Process Communication (IPC) channels:
--	IPPS communicates with MS server through AMQP rabbitMQ or kafka. The communication channels are bi-directional.
--	PHS communicates with MS server through AMQP rabbitMQ or kafka. The communication channels are bi-directional.
--	CS communicates with MS server through AMQP rabbitMQ or kafka. The communication channels are bi-directional.
+User input REST commands to the management server
 
 ## Future work <a name="Futurework"></a>
 - In-band solution
 - Web-caching server adapters (nginx, httpd, apache traffic server, etc)
 - https (TLS) packets capturing with datastore/openstack on the backend
 - network analytics 
-- ?
 
 ## References <a name="References"></a>
-- ?
-- ?
