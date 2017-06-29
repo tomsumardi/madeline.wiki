@@ -1,9 +1,5 @@
 # Packet routing and recorder
 
-##### TODO
-- References, 
-- abbreviations
-
 ## Table of Contents
 1. [Introduction](#Introduction)
 2. [Convention/Requirements](#Convention/Requirements)
