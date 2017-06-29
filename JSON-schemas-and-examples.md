@@ -619,8 +619,6 @@ example <a name="PPPexample"></a>:
       "services": [
         {
           "name": "hbo",
-          "l3_ipaddr": [],
-          "l4_port": ["80","8080"],
           "url_regex": [],
           "header_regex": [],
           "body_regex": []
@@ -631,9 +629,7 @@ example <a name="PPPexample"></a>:
       "type": "https",
       "services": [
         {
-          "name": "tls",
-          "l3_ipaddr": [],
-          "l4_port": ["443"]
+          "name": "tls"
         }
         ]
     }
