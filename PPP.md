@@ -79,19 +79,100 @@ Below is the bi-directional communication between MS and PPP:
 Performs configurations for input channels and load balancing for all the input channels using RXTXAL library.
 Packets received will be forwarded to user space component for user level Layer 4 protocol plugin filtering.
 
+For example, setting the RXTXAL library to do load balancing if we want and perform filtering on L4 packets on TCP and UDP port 80 on logical interface enp0s3.
+example:
+```
+{
+  "version": "1.0.0",
+  ...
+  "io_drivers": {
+      "dpi_input": {
+        "direction": "rx",
+        "core_bind_id":1,
+        "watermark": 100,
+        "poll_wait_msec":10,
+        "ring_cluster_id":55,
+        "intf_names": ["enp0s3"],
+        "pcap_filters": [
+          "tcp port 80",
+          "udp port 80"
+        ]
+      },
+      ...
+  },
+...
+}
+```
+
 ### 3. User level Layer 4 protocol plugin filtering
 The packets that are being serviced at user level can go through a chain of plugins. 
-It parses, dissects and applies regex on the packet payload (L4 payload) at user space level and performs regex matching based on 
-configuration given and determines if the packet needs to be passed to the PHS or not. 
+It parses, dissects and applies regex on the packet payload (L4 payload) at user space level and performs regex matching based on configuration given and determines if the packet needs to be passed to the PHS or not and filtering will be "OR" operation pipeline. 
 Example of PPP responsibility as packet filtering through http plugin operation:
 - above L4 decoding
 - session correlation
 - above L4 packet filtering
-Packets received will be forwarded to RXTXAL output component for load balancing.
+Packets received will be forwarded to RXTXAL output component for load balancing. 
+
+For example, allowing "https and "http" plugin to filter specific TCP/UDP packets payload url, header or body to be forwarded to the next pipeline. 
+example:
+```
+{
+  "version": "1.0.0",
+  ...
+    "plugins": [
+    {
+      "type": "http",
+      "services": [
+        {
+          "name": "hbo",
+          "url_regex": [],
+          "header_regex": [],
+          "body_regex": []
+        }
+      ]
+    },
+    {
+      "type": "https",
+      "services": [
+        {
+          "name": "tls"
+        }
+        ]
+    }
+  ]
+}
+```
 
 ### 4. RXTXAL output configuration and load balancing
 Performs configurations for output channels and load balancing for all the output channels using RXTXAL library.
 Packets received can be forwarded to another PPP, PHS or new component.
+
+For example, setting the RXTXAL library to do load balancing if we want and QinQ tagging the packet as video packet leaving the logical interface.
+example:
+```
+{
+  "version": "1.0.0",
+  ...
+  "io_drivers": {
+      ...
+      "dpi_output": {
+        "direction": "tx",
+        "core_bind_id":2,
+        "watermark": 1000,
+        "poll_wait_msec":100,
+        "ring_cluster_id":80,
+        "intf_names": ["enp0s9"],
+        "qinq_vlan_push": {
+          "tpid": "0x8100",
+          "pcp": 4,
+          "dei": 0,
+          "vid": 254
+        },
+      }
+  },
+...
+}
+```
 
 ### 5.	Logging
 C++ open source spdlog library
