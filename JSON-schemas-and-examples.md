@@ -9,7 +9,8 @@
 - [example](#PPPexample)
 3. [PHS](#PHS)
 - [schema](#PHSschema)
-- [example](#PHSexample)
+- [example1](#PHSexample1)
+- [example2](#PHSexample2)
 
 ## 1. IPPS <a name="IPPS"></a>
 schema <a name="IPPSschema"></a>:
@@ -643,7 +644,338 @@ example <a name="PPPexample"></a>:
 ## 1. PHS <a name="PHS"></a>
 schema <a name="PHSschema"></a>:
 ```
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Component",
+  "description": "Packet Payload Processing",
+  "type": "object",
+  "properties": {
+    "version": {
+        "description": "The unique version of component",
+        "type": "string"
+    },
+    "log": {
+        "type": "object",
+        "properties": {
+            "dir_location": {
+                "description": "directory location",
+                "type": "string"
+            },
+            "size_mb": {
+                "description": "size in mb",
+                "type": "integer"
+            },
+            "num": {
+                "description": "number of log rotate",
+                "type": "integer"
+            },
+            "level": {
+                "description": "trace,debug,info,warn,error,crit,off",
+                "type": "string"
+            }
+        },
+        "required": [
+            "dir_location",
+            "size_mb",
+            "num",
+            "level"
+        ]
+    },
+    "io_drivers": {
+        "type": "object",
+        "properties": {
+          "dpi_input": {
+              "type": "object",
+              "properties": {
+                  "core_bind_id": {
+                      "description": "Bind this app to a core",
+                      "type": "integer"
+                  },
+                  "watermark": {
+                      "description": "ring buffer Watermark: 100",
+                      "type": "integer"
+                  },
+                  "poll_wait_msec": {
+                      "description": "polling wait in msec: 50",
+                      "type": "integer"
+                  },
+                  "ring_cluster_id": {
+                      "description": "Cluster ID (kernel clustering):5555",
+                      "type": "integer"
+                  },
+                  "intf_names": {
+                      "type": "array",
+                      "items": {
+                          "type": "string"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                  },
+                  "pcap_filters": {
+                      "type": "array",
+                      "items": {
+                          "type": "string"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                  },
+                  "qinq_vlan_push": {
+                    "type": "object",
+                    "properties": {
+                      "tpid": {
+                          "description": "Tag protocol identifier",
+                          "type": "string"
+                      },
+                      "pcp": {
+                          "description": "Priority code point",
+                          "type": "integer"
+                      },
+                      "dei": {
+                          "description": "Drop eligible indicator",
+                          "type": "integer"
+                      },
+                      "vid": {
+                          "description": "VLAN identifier ",
+                          "type": "integer"
+                      }
+                    }
+                  }
+              },
+              "required": [
+                  "core_bind_id",
+                  "watermark",
+                  "poll_wait_msec",
+                  "ring_cluster_id",
+                  "intf_names"
+              ]
+          },
+          "ipc_input": {
+              "type": "object",
+              "properties": {
+                  "names": {
+                      "type": "array",
+                      "items": {
+                          "type": "string"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                  }
+              }
+          },
+          "st_input": {
+              "type": "object",
+              "properties": {
+                  "name": {
+                      "description": "straight through library name",
+                      "type": "string"
+                  }
+              }
+          },
+          "dpi_output": {
+              "type": "object",
+              "properties": {
+                  "core_bind_id": {
+                      "description": "Bind this app to a core",
+                      "type": "integer"
+                  },
+                  "watermark": {
+                      "description": "ring buffer Watermark: 100",
+                      "type": "integer"
+                  },
+                  "poll_wait_msec": {
+                      "description": "polling wait in msec: 50",
+                      "type": "integer"
+                  },
+                  "ring_cluster_id": {
+                      "description": "Cluster ID (kernel clustering):5555",
+                      "type": "integer"
+                  },
+                  "intf_names": {
+                      "type": "array",
+                      "items": {
+                          "type": "string"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                  },
+                  "pcap_filters": {
+                      "type": "array",
+                      "items": {
+                          "type": "string"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                  },
+                  "qinq_vlan_pop": {
+                    "type": "object",
+                    "properties": {
+                      "tpid": {
+                          "description": "Tag protocol identifier",
+                          "type": "string"
+                      },
+                      "pcp": {
+                          "description": "Priority code point",
+                          "type": "integer"
+                      },
+                      "dei": {
+                          "description": "Drop eligible indicator",
+                          "type": "integer"
+                      },
+                      "vid": {
+                          "description": "VLAN identifier ",
+                          "type": "integer"
+                      }
+                    }
+                  }
+              },
+              "required": [
+                  "core_bind_id",
+                  "watermark",
+                  "poll_wait_msec",
+                  "ring_cluster_id",
+                  "intf_names"
+              ]
+          },
+          "ipc_output": {
+              "type": "object",
+              "properties": {
+                  "names": {
+                      "type": "array",
+                      "items": {
+                          "type": "string"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                  }
+              }
+          },
+          "st_output": {
+              "type": "object",
+              "properties": {
+                  "name": {
+                      "description": "straight through library name",
+                      "type": "string"
+                  }
+              }
+          }
+        }
+    },
+    "plugins": {
+        "type": "object",
+        "properties": {
+            "type": {
+                "description": "type of plugin with OR select operation",
+                "type": "string"
+            },
+            "services": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+
+                    }
+                },
+                "minItems": 1,
+                "uniqueItems": true
+            }
+        },
+        "required": [
+            "type"
+        ]
+    }
+  },
+  "required": [
+    "version",
+    "log",
+    "io_drivers",
+    "plugins"
+  ]
+}
 ```
-example <a name="PHSexample"></a>:
+example1 <a name="PHSexample1"></a>:
 ```
+{
+  "version": "1.0.0",
+  "log": {
+    "dir_location": "/tmp/phs",
+    "size_mb": 10,
+    "num": 5,
+    "level": "debug"
+  },
+  "io_drivers": {
+      "dpi_input": {
+        "direction": "rx",
+        "core_bind_id":1,
+        "watermark": 100,
+        "poll_wait_msec":10,
+        "ring_cluster_id":55,
+        "intf_names": ["enp0s3"]
+      },
+      "st_output": {
+        "name": "libceph"
+      }
+  },
+  "plugins":
+  {
+    "type": "object_store",
+    "services": [
+      {
+        "name": "ceph_driver"
+      }
+    ]
+  }
+}
+```
+
+example2 <a name="PHSexample2"></a>:
+```
+{
+  "version": "1.0.0",
+  "log": {
+    "dir_location": "/tmp/phs",
+    "size_mb": 10,
+    "num": 5,
+    "level": "debug"
+  },
+  "io_drivers": {
+      "dpi_input": {
+        "direction": "rx",
+        "core_bind_id":1,
+        "watermark": 100,
+        "poll_wait_msec":10,
+        "ring_cluster_id":55,
+        "intf_names": ["enp0s3"],
+        "qinq_vlan_pop": {
+          "tpid": "0x8100",
+          "pcp": 4,
+          "dei": 0,
+          "vid": 254
+        }
+      },
+      "dpi_output": {
+        "direction": "tx",
+        "core_bind_id":2,
+        "watermark": 1000,
+        "poll_wait_msec":100,
+        "ring_cluster_id":80,
+        "intf_names": ["enp0s9"]
+      }
+  },
+  "plugins":
+  {
+    "type": "http_inj",
+    "services": [{
+        "name": "hbo_driver",
+        "src_ipaddr_repl": "",
+        "dst_ipaddr_repl": "",
+        "src_port_repl": 80,
+        "dst_port_repl": 765,
+        "regex_payload_repl": {
+          "url": [],
+          "header": [],
+          "body": []
+       }
+    }]
+  }
+}
 ```
