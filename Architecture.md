@@ -21,6 +21,7 @@ This documentation is work in progress living documentation.
 -	Micro-service ready. Must be able to be deployed in container type environment such as docker, LXC, etc
 -	Each component should use systemd and backward compatible to sysVinit
 -	Use cases: (Passive) Packet recorder using ceph and (Active) Video OTT transparent caching 
+-       Management Server (MS) is out of scope for this project and will not be implemented
 
 
 ## Abbreviations <a name="Abbreviations"></a>
@@ -30,7 +31,7 @@ TBD
 
 Madeline is out-of/in-band inline (real time) packet router/recorder. The packets are decoded and dissected from layer 2 to 4 while the payload is untouched and pushed from one service to another in pipelined manner. It also performs intelligent routing/load-balancing and filtering of packets per flow from linux socket kernel buffer (SKB) bypassing linux network stack or physical NIC. The architecture allows each of the packet processing components (IPPS, PPP and PHS) to act as standalone processes with the user free to chain them together as needed with "active" and "passive" mode of operations.
 - In active mode, it can be used to perform OTT Video (MPEG-DASH/apple HLS/etc) caching based on regular expression or ip address/port tuple logic rulesets by injecting data into the packet payload. 
-- In passive mode, it can be used to perform traffic recording using object store storage backend.
+- In passive mode, it can be used to perform traffic recording using object store storage backend. 
 
 ## Component Overview <a name="ComponentOverview"></a>
 
@@ -44,7 +45,7 @@ Madeline is out-of/in-band inline (real time) packet router/recorder. The packet
 2. Interface Packet Processing Service (IPPS)
 3. Packet Payload Processing (PPP)
 4. Packet Handling Service (PHS)
-5. Management Server (MS)
+5. Management Server (MS) (example only, not to be implemented)
 
 ## Component descriptions: <a name="Componentdescriptions"></a>
 
