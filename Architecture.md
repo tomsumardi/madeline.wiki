@@ -17,7 +17,8 @@ This documentation intended to be very brief and serve the purpose of giving hig
 This documentation is work in progress living documentation. 
 
 ## Conventions/Requirements <a name="Convention/Requirements"></a>
--	Every component should be decoupled from each other. There is no order for starting/stopping the services. Everything should work without specific order.
+-	Every component should be decoupled from each other. There is no order for starting/stopping the services. Everything should work without specific order
+-	Micro-service ready. Must be able to be deployed in container type environment such as docker, LXC, etc
 -	Each component should use systemd and backward compatible to sysVinit
 -	Use cases: (Passive) Packet recorder using ceph and (Active) Video OTT transparent caching 
 
