@@ -37,9 +37,10 @@ IPC having the limitation of providing inter-process communication only.
 
 Few differences between DPI and IPC to name the few in terms of DPI vs IPC features such as:
 - DPI is built to perform filtering while IPC filtering must be done manually
-- DPI is built for load balancing and clustering while IPC filtering must be done manually
+- DPI is built for load balancing and clustering while IPC load balancing and clustering must be done manually
+- IPC can be used for simulation purpose
 
-Since IPC is more of queueing and data-passing, the user will have to select either to use DPI or IPC libraries with IPC.
+Since IPC is more of queueing and data-passing, the user will have to select either to use DPI or IPC libraries.
 
 Note: 
 - This library will go through few iterations to make the API more generic.
@@ -109,6 +110,8 @@ Below example illustrates DPI I/O driver:
 }
 ```
 ### 2.IPC abstraction layer API
+TBD
+
 ### 3.Straight-through API
 Straight-through can be used to communicate with 3rd party solutions such as ceph, open-stack, etc directly. It can be mixed match with DPI.
 
@@ -143,4 +146,4 @@ Below example illustrates DPI/Straight-through mix I/O driver:
                                   Figure 2 (packet flow)
 
 Note: above example goes through kernel instead of physical NIC.
-IPPS will be launched as daemon that pulls packets from SKB using pfring based on interface name within kernel space. First filtering being done on the packet layer by specifying libpcap filter syntax at the kernel level. After the packets are pulled, the packets go through series of filters. A load balancer is also added to load balance the packets per flow based on 4 tuples (src/dst MAC address, src/dst IP address). For example, any interesting packets will be passed from one pipeline to the next from IPPS to PPP. Any uninteresting packets are ignored.
+IPPS will be launched as daemon that pulls packets from SKB using pfring based on interface name within kernel space. First filtering being done on the packet layer by specifying libpcap filter syntax (ex: berkeley packet filter) at the kernel level. After the packets are pulled, the packets go through series of filters. A load balancer is also added to load balance the packets per flow based on 4 tuples (src/dst MAC address, src/dst IP address). For example, any interesting packets will be passed from one pipeline to the next from IPPS to PPP. Any uninteresting packets are ignored.
