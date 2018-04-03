@@ -28,7 +28,7 @@ The packet flow will be in the following order:
 2. Packet being processed and additional operations such as IP address blacklisting can be done at the user level
 3. Packet comes out and passed to RXTXAL on the output line where RXTXAL performs load balancing if need be on logical interface(s)
 
-Note: current implementation support n-threads for no.2 to support RXTXAL IPC on the egress but threading might be removed in the future. 
+Note: current implementation support support only two threads per process, background and packet processing threads.
 
 ## Components <a name="Components"></a>
 
