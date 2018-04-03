@@ -10,7 +10,7 @@
 4. [Summary](#Summary)
 5. [Components](#Components)
 6. [Component descriptions](#Componentdescriptions)
-6. [Use Case](#UseCase)
+7. [Use Case](#UseCase)
 
 ## Introduction <a name="introduction"></a>
 This documentation intended to serve the purpose of giving detail level architecture description. 
@@ -55,6 +55,32 @@ Note:
                                   Figure 1 (component stack)
 
 based on RXTXAL stack, packets leave/arrive from/to physical device, which is noted by logical port name. The packets might traverse through kernel (copied from one buffer to another) or DMAd (Direct Memory Accessed) and mmap (memory mapped) straight to the user space in this case it does not matter as the operation is being hidden and abstracted by Hardware abstraction layer (HAL) such as PF_RING or Intel DPDK library. The key to DPI abstraction API that it provides another thin layer of abstraction where it does not really matter what DPI or IPC library being used. As far as the user's concerned, just another communication channel with load balancing capability. 
+
+RXTXAL adapter abstraction class:
+```
+
+// abstract adapter class
+class rxtxInterface : public madeline
+{
+  public:
+    // Specific operation, function pointer
+    virtual rxtxal_pkthdr* getPktHeader() = 0;
+    // Default operations
+    virtual MSTS    open(u_int bufSize) = 0;
+    virtual int     write_rx(void* pBuffer, u_int size) = 0;
+    virtual int     write_tx(void* pBuffer, u_int size) = 0;
+    virtual int     read_rx(void* pBuffer, u_int bufSize) = 0;
+    virtual int     read_tx(void* pBuffer, u_int bufSize) = 0;
+    virtual MSTS    flush_rx() = 0;
+    virtual MSTS    flush_tx() = 0;
+    virtual MSTS    close_rx() = 0;
+    virtual MSTS    close_tx() = 0;
+    virtual u_char  isWaitForPacket() = 0;
+    virtual void    printPacket(int32_t tzone, void* pBuffer) = 0;
+    // destructor
+    virtual ~rxtxInterface(){}
+};
+```
 
 ## Component descriptions <a name="Componentdescriptions"></a>
 
@@ -147,3 +173,4 @@ Below example illustrates DPI/Straight-through mix I/O driver:
 
 Note: above example goes through kernel instead of physical NIC.
 IPPS will be launched as daemon that pulls packets from SKB using pfring based on interface name within kernel space. First filtering being done on the packet layer by specifying libpcap filter syntax (ex: berkeley packet filter) at the kernel level. After the packets are pulled, the packets go through series of filters. A load balancer is also added to load balance the packets per flow based on 4 tuples (src/dst MAC address, src/dst IP address). For example, any interesting packets will be passed from one pipeline to the next from IPPS to PPP. Any uninteresting packets are ignored.
+
