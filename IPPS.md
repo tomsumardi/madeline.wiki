@@ -176,3 +176,7 @@ Example configuration:
 `example format:  [date] [location] [debug level]`
 
 `[2017-02-10 01:15:06.916] [/tmp/ipps/ppthd_0] [info]`
+
+### Code Location:
+https://github.com/tomsumardi/madeline/tree/master/components/ipps/src/ipps
+https://github.com/tomsumardi/madeline/tree/master/components/ipps/src/main
