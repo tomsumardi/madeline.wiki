@@ -58,9 +58,8 @@ based on RXTXAL stack, packets leave/arrive from/to physical device, which is no
 
 RXTXAL adapter abstraction class:
 ```
-
 // abstract adapter class
-class rxtxInterface : public madeline
+class rxtxInterface
 {
   public:
     // Specific operation, function pointer
@@ -77,6 +76,7 @@ class rxtxInterface : public madeline
     virtual MSTS    close_tx() = 0;
     virtual u_char  isWaitForPacket() = 0;
     virtual void    printPacket(int32_t tzone, void* pBuffer) = 0;
+    virtual Value&  getConfigValue(char* field) = 0;
     // destructor
     virtual ~rxtxInterface(){}
 };
