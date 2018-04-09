@@ -610,7 +610,7 @@ example <a name="PPPexample"></a>:
           "pcp": 4,
           "dei": 0,
           "vid": 254
-        },
+        }
       }
   },
   "plugins": [
